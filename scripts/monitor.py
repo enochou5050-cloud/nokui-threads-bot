@@ -44,7 +44,7 @@ def our_posts():
                 v = x.get("values", [{}])[0].get("value") if x.get("values") else x.get("total_value", {}).get("value")
                 m[x["name"]] = v
         rows.append({"id": p["id"], "at": p.get("timestamp"), "first_line": first_line(p.get("text")),
-                     "permalink": p.get("permalink"), "media_type": p.get("media_type"), **m})
+                     "text": (p.get("text") or "")[:400], "permalink": p.get("permalink"), "media_type": p.get("media_type"), **m})
     return rows, errors[:3]
 
 
