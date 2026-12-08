@@ -28,3 +28,32 @@ https://www.mirra.my/ko/blog/threads-algorithm-complete-guide-2026
 https://buffer.com/resources/threads-comments-engagement/
 https://www.openads.co.kr/content/contentDetail?contsId=21497
 https://sellernow.co.kr/post/500261
+
+## 2026-12-08 2차 조사 (21:3x, 사장님 질문 "충분히 시장조사 한 거 맞아?" 대응)
+
+### 솔직한 현황
+1. 지금까지 조사는 레퍼런스 1개 계정(@masigguma__ 50개 글, 11/18 수집)과 일반 글쓰기 자료가 전부라 '지금 쓰레드에서 뭐가 잘 되는지'를 넓게 본 건 아님.
+2. 우리 글 성과(조회·답글)는 인사이트 권한이 없어 숫자로 못 봄. 클라우드에서는 threads.com 글 본문을 직접 열 수 없음(robots 차단). 검색 결과에 노출된 글 첫 줄만 볼 수 있음.
+
+### 이번에 새로 확인한 것
+1. 메타 쓰레드 책임자들: 대화를 만드는 글이 추천될 가능성이 높고, 작성자가 댓글에 직접 답하라고 권함. 동시에 '참여 유도 미끼(engagement bait)'가 늘어 단속 중이라고 밝힘(Business Insider 2024-10). 주 2~5회 게시, 주말 반응이 높을 수 있다고 함.
+   → '이 글 보이시나요', '끝까지 봐줘', '보이면 운명' 같은 알고리즘 유도형은 미끼로 읽힐 위험. 주 1회 이하로 줄이고, 글 내용(맛·상황)과 이어지는 질문으로 대체.
+2. 오픈애즈(터진 글 복제 분석): 짧은 문장·반말·질문 끝맺음 같은 겉모양은 성과 원인이 아님. 반응을 만든 건 ① 독자가 이미 느끼던 불편을 구체적으로 말한 문장 ② 기존 생각을 살짝 흔드는 문장 ③ 특정 사람을 부르는 문장. 결론이 정해진 질문은 광고처럼 읽힌다는 반응.
+3. snsmeme(첫 문장 후킹): 유형은 문제형·반전형·조건형(특정 상황 독자 부르기)·질문형(양자택일처럼 답하기 쉬운 것)·숫자형. 첫 문장은 약속이고 두 번째 문장이 증명해야 함. 브랜드 계정은 과장보다 기준 제시가 나음.
+4. 검색에 노출된 실제 판매·농가 글 첫 줄 예: "맛있는 사과 고르는 법? 그냥 저 믿으세요"(질문+확신형, 고르는 기준 제시), "스친이 ~ 좋아하구나! 수확직후 발송되니까"(댓글 답글에서 산지 발송 강조), "누구는 스레드에서 판매글 쓰지 마라더라고"(판매 고민 공감형), "그거 알아? 오늘이 12월의 첫날이래!"(시즌 질문형).
+
+### 우리 글에 바로 적용할 규칙 (추가)
+1. 조건형 첫 줄을 늘림: "삼겹살 먹고 입이 느끼해지는 치니라면" 처럼 고기 먹는 상황을 콕 집어 부르기. 두 번째 줄이 바로 그 답(기름진 맛 잡아줌)이 되게.
+2. 고르는 기준형(사과 글 구조 참고, 문장 복사 금지): "쌈채소 고를 때 이것만 봐" → 2번 사실(아삭함, 당일 수확·발송) 안에서만.
+3. 알고리즘 유도형은 주 1회 이하. 보류 중 12/9 07:20 '이 글 보이시나요...?'는 교체 후보로 팀장 컨펌 요청.
+4. 질문은 결론이 정해진 것 말고 진짜 갈리는 것(삼겹살 vs 목살, 쌈파 vs 그냥파)으로.
+5. 댓글 답글이 구매 연결 핵심: 사장님이 게시 후 1시간 안에 공개 답글로 "당일 수확해서 보내요" 같은 사실 한 줄 + 스마트스토어 검색 안내(제안 유지).
+
+### 출처
+https://businessinsider.in/tech/news/metas-head-of-threads-shares-advice-about-how-and-when-to-post-as-the-debate-swirls-around-engagement-bait/amp_articleshow/114227410.cms
+https://www.openads.co.kr/content/contentDetail?contsId=21245
+https://snsmeme.com/blog/threads-first-line-hook-choice
+https://www.threads.com/@im_g_apple/post/DWnsTmwk_62
+https://www.threads.com/@jakmok.tv/post/DIsrollJDTF
+https://www.threads.com/@comegoods/post/DQBxksGER6D
+https://www.threads.com/@won_bohum/post/DgYqRr6Ert-
