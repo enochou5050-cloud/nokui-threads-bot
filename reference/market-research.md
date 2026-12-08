@@ -198,3 +198,33 @@ https://www.threads.com/@captain_orange_kobi/post/DdBl2dQkxKb
 https://www.threads.com/@v_huuu_iony/post/DW-6SOykgQ3
 https://www.threads.com/@wtable_official/post/DKDo__eTxv7
 https://www.threads.com/@narang_eat/post/Dae-nYskfr6
+
+## 2026-12-08 4차: 다른 계정 글을 참고하는 기준 (사장님 213931·214007 "제 계정만 말고 다른 애들 것도 참고")
+
+### 지금까지 본 계정
+1. 판매 계정 masigguma__ 글 50개(reference/masigguma.md, 반응 수 직접 수집)
+2. 3차 조사표의 농산물·먹거리·쌈채소 계정 24곳 + 미끼형 사례 계정들 + 3차 보강 4곳
+3. 이번에 더 본 고기·쌈 관련 계정 4곳 (반응 수 확인 불가)
+   1. captain_orange_kobi / 고깃집에서 쌈을 싸 먹는 이유는 몰래 고기를 더 먹기 위해서다 / 쌈 먹는 습관을 비트는 유머 한 줄 → 와사비나 글의 '쌈 싸는 이유' 유머 첫 줄로 참고
+   2. han_onstage / 온라인으로 고기 사는 스친 있어?? 추천할 곳 알려줄 수 있어? / 진짜 추천 요청형(메타가 예외로 보는 '조언·추천 요청') → '고기 먹을 때 쌈채소 뭐 곁들여?' 같은 진짜 질문으로 참고
+   3. seokaram1006 / 고기에 진심이라 손님 입장에서 먹는다고 생각하고 만든다 / 만드는 사람의 기준 고백형 → 우리 사실(주문량만큼 그날 수확) 안에서만 참고
+   4. zero_bok_ / 양념 구이에 쌈 채소 곁들이면 / 먹는 장면 묘사형 → 사진 첫 장(d6 삼겹살 쌈)과 짝지어 참고
+
+### 다른 계정 글을 볼 때 확인할 것 (오픈애즈 칼럼 2편 정리)
+1. 문장 모양(짧은 줄·반말·질문 끝)이 아니라 왜 반응했는지: 어떤 불편·상황을 건드렸는지 적는다.
+2. 누가 반응했는지: 우리 손님(고기 굽는 집, 자취 라면, 쌈채소 사는 사람)과 같은 사람인지 본다.
+3. 댓글의 질: 'ㅋㅋ 인정'만 많은지, 경험·질문이 달렸는지. 칼럼 예시(가상)에서 조회가 같아도 경험·질문 댓글이 많은 글이 문의로 이어짐.
+4. 우연 요인: 시기, 큰 계정 인용 등 같이 바뀐 것을 빼고 본다.
+5. 글 하나로 결론 내지 말고 비슷한 목적의 글 여러 개를 묶어 공통점을 본다.
+
+### 우리 글에 적용
+1. 매주 다른 계정 글 10개 이상을 새로 모아 이 파일에 추가하고, '건드린 상황 / 반응한 사람 / 댓글 질'을 적는다.
+2. 우리 글 반응은 인사이트 권한이 없어 숫자로 못 봄. 사장님이 쓰레드 인사이트 토큰을 주시면 우리 글 vs 다른 계정 유형을 숫자로 비교 가능(제안).
+
+### 출처
+https://www.threads.com/@captain_orange_kobi/post/DZwj_mPk4g5
+https://www.threads.com/@han_onstage/post/DEocAY8PhbU
+https://www.threads.com/@seokaram1006/post/DCbsBKJvSUq
+https://www.threads.com/@zero_bok_/post/DX6FcNRkaGl
+https://www.openads.co.kr/content/contentDetail?contsId=21245
+https://www.openads.co.kr/content/contentDetail?contsId=21351
