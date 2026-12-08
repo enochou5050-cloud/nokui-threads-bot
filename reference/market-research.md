@@ -180,3 +180,21 @@ https://www.threads.com/@good_farm1000/post/DTIEvOOkU9I
 https://www.threads.com/@foodlab_kr/post/DbP5tqjCXsr
 https://www.threads.com/@witchsjam/post/DA3zaUkTCZP
 https://www.threads.com/@note.and_/post/Db4NF6mE3Ns
+
+## 2026-12-08 3차 보강 추가 (21:5x, 같은 시간 두 근무가 겹쳐 중복 없이 빠진 것만 덧붙임)
+
+### 반응 수가 확인된 유일한 미끼형 사례
+1. masigguma__ 10/28 07:18 '안녕하세요 이 글 보이시나요? / 보이셨으면 고구마 좋아하는 겁니다': 좋아요 232, 댓글 219, 조회 5.3천(50개 중 6위, reference/masigguma.md 직접 수집 수치).
+2. 같은 계정 상위 10개 중 조회수가 가장 낮음(나머지 9.1천~4.8만). 좋아요·댓글은 기존 팔로워에게서 나왔지만 새 사람에게 퍼지는 힘은 약했을 가능성. 표본 1개라 단정은 못 하지만 '미끼형이 더 퍼진다'는 근거는 우리 자료에 없음 → 미끼형 미사용 제안을 뒷받침.
+
+### 먹거리 계정 저장 요구형 사례 추가 (반응 수 확인 불가)
+1. captain_orange_kobi / 반찬 레시피 30가지... 꼭 저장해라... 관람료는 하트하나 / 저장+하트 요구 → 피함
+2. v_huuu_iony / 이게 소시지야 스테이크야? ... 무조건 저장해둬! / 정체 묻기 첫 줄은 참고, 저장 요구는 피함
+3. wtable_official / 많이 저장해주신 레시피... 레시피는 답글에, 저장해뒀다가 해먹어봐 / 내용 먼저, 끝에 가벼운 권유 → 미끼 정도 약함
+4. narang_eat / 고기가 느끼하다고? 그게 뭔데 ... / 상황형 첫 줄이 우리 와사비나 지점(고기 느끼함)과 같음 → 12/11 저녁 첫 줄 방향 뒷받침
+
+### 출처
+https://www.threads.com/@captain_orange_kobi/post/DdBl2dQkxKb
+https://www.threads.com/@v_huuu_iony/post/DW-6SOykgQ3
+https://www.threads.com/@wtable_official/post/DKDo__eTxv7
+https://www.threads.com/@narang_eat/post/Dae-nYskfr6
