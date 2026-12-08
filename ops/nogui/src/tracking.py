@@ -1,0 +1,177 @@
+"""거래처 송장 답장(네이버 메일) -> 송장번호 추출 -> 우리가 보낸 발주와 매칭 -> 쿠팡·네이버 송장 입력.
+사용: tracking.py            (매칭만, 입력 안 함 / 결과를 대표 Gmail로)
+      tracking.py --apply    (매칭된 건 실제 입력)
+매칭: 같은 거래처 + 받는분 이름 + 전화번호 앞자리(**** 앞까지). 애매하거나 못 찾으면 입력하지 않고 보고."""
+import imaplib, email, glob, io, json, os, re, sys, time, hmac, hashlib, base64, smtplib
+from datetime import datetime, timezone, timedelta
+from email.header import decode_header
+from email.message import EmailMessage
+import openpyxl, requests, bcrypt
+
+D = "/opt/nogui-order"; KST = timezone(timedelta(hours=9))
+APPLY = "--apply" in sys.argv
+env = dict(l.strip().split("=", 1) for l in open(D + "/.env", encoding="utf-8") if "=" in l and not l.startswith("#"))
+cfg = json.load(open(D + "/config.json", encoding="utf-8")) if os.path.exists(D + "/config.json") else {"emails": {}}
+EMAILS = cfg["emails"] or {"봄담은꽃": "seo910411@gmail.com", "한웅큼": "cyc7027@naver.com", "소현정식품": "9987shj@naver.com"}
+CARRIER = {"봄담은꽃": "CJGLS", "한웅큼": "HANJIN", "소현정식품": "HANJIN"}   # 쿠팡·네이버 공통 코드
+CARRIER_NAME = {"CJGLS": "CJ대한통운", "HANJIN": "한진택배"}
+DONE = D + "/tracking_done.txt"
+done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
+
+def dec(s):
+    return "".join(b.decode(cs or "utf-8", "replace") if isinstance(b, bytes) else b for b, cs in decode_header(s or ""))
+def digits(s): return re.sub(r"\D", "", str(s or ""))
+def nm(s): return re.sub(r"\s", "", str(s or ""))
+
+# 1) 우리가 보낸 발주(최근 10일): 거래처별 행 + 주문키
+sent = []
+for f in sorted(glob.glob(D + "/발주서_테스트_*_*.ids")):
+    m = re.search(r"_(\d{8})_\d{4}_(.+)\.ids$", f)
+    if not m or m.group(2) not in EMAILS: continue
+    if datetime.strptime(m.group(1), "%Y%m%d").replace(tzinfo=KST) < datetime.now(KST) - timedelta(days=10): continue
+    x = f[:-4] + ".xlsx"
+    if not os.path.exists(x): continue
+    ids = open(f, encoding="utf-8").read().splitlines()
+    rows = list(openpyxl.load_workbook(x).active.iter_rows(min_row=2, values_only=True))
+    for r, i in zip(rows, ids):
+        if "\t" not in i: continue
+        k, a = i.split("\t")
+        sent.append({"sup": m.group(2), "product": r[0], "name": nm(r[2]), "phone": digits(r[3]), "key": k, "ack": a})
+# 같은 주문키 중복 제거(재분류로 생긴 사본)
+seen = {}; [seen.setdefault(s["key"], s) for s in sent]; sent = list(seen.values())
+
+# 2) 송장 파일 해석 (봄담은꽃 표 / 한진 상세내역 둘 다)
+def parse_sheet(ws):
+    rows = [[("" if c is None else str(c).strip()) for c in r] for r in ws.iter_rows(values_only=True)]
+    out = []
+    for hi, h in enumerate(rows):
+        if "운송장번호" not in h: continue
+        ti = h.index("운송장번호")
+        sub = rows[hi + 1] if hi + 1 < len(rows) else []
+        if "받는분" in h and sub:                        # 한진: 2줄 머리글
+            b = h.index("받는분")
+            ni = next((j for j in range(b, len(sub)) if sub[j] == "이름"), None)
+            pis = [j for j in range(b, min(b + 7, len(sub))) if sub[j] in ("연락처", "안심번호", "휴대폰번호")]
+            pi_ = h.index("내품명1") if "내품명1" in h else None
+            start = hi + 2
+        else:                                             # 봄담은꽃: 1줄 머리글
+            ni = h.index("이름") if "이름" in h else None
+            pis = [j for j, c in enumerate(h) if "전화" in c or "연락처" in c]
+            pi_ = 0
+            start = hi + 1
+        if ni is None: continue
+        for r in rows[start:]:
+            if len(r) <= max([ti, ni] + pis): continue
+            t = digits(r[ti])
+            if len(t) < 10 or not r[ni]: continue
+            pre = [re.split(r"\*", r[j])[0] for j in pis if r[j]]
+            out.append({"track": t, "name": nm(r[ni]), "phones": [digits(p) for p in pre if len(digits(p)) >= 6],
+                        "product": r[pi_] if pi_ is not None and pi_ < len(r) else ""})
+        break
+    return out
+
+# 3) 네이버 메일에서 최근 2일 거래처 답장 첨부 읽기
+replies = []   # (sup, 파일명, rows)
+M = imaplib.IMAP4_SSL("imap.naver.com", 993); M.login(env["NAVER_MAIL_ID"], env["NAVER_MAIL_APP_PW"]); M.select("INBOX", readonly=True)
+since = (datetime.now(KST) - timedelta(days=2)).strftime("%d-%b-%Y")
+for sup, addr in EMAILS.items():
+    _, data = M.search(None, f'(FROM "{addr}" SINCE {since})')
+    for num in data[0].split():
+        _, m = M.fetch(num, "(RFC822)"); msg = email.message_from_bytes(m[0][1])
+        for part in msg.walk():
+            fn = dec(part.get_filename() or "")
+            if not fn.lower().endswith((".xlsx", ".xlsm")): continue
+            try:
+                wb = openpyxl.load_workbook(io.BytesIO(part.get_payload(decode=True)), data_only=True)
+                rows = [r for ws in wb for r in parse_sheet(ws)]
+            except Exception as e:
+                rows = []; print(sup, fn, "읽기 실패:", type(e).__name__)
+            replies.append((sup, fn, rows))
+M.logout()
+
+# 4) 매칭
+plan, problems = [], []
+for sup, fn, rows in replies:
+    if not rows: problems.append(f"{sup} '{fn}': 송장번호를 찾지 못함(양식 확인 필요)"); continue
+    for t in rows:
+        if t["track"] in done: continue
+        c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
+             and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))]
+        if len(c) > 1 and t["product"]:
+            c2 = [s for s in c if any(w in nm(s["product"]) for w in re.findall(r"[가-힣]{2,}", t["product"]))]
+            c = c2 or c
+        keys = {s["ack"] for s in c}
+        if len(keys) == 1:
+            for s in c: plan.append({**s, "track": t["track"], "carrier": CARRIER.get(sup, "HANJIN")})
+        else:
+            problems.append(f"{sup} 송장 {t['track']}: {t['name'][:1]}** " + ("주문을 못 찾음" if not c else f"후보 {len(keys)}건이라 보류"))
+
+print(f"답장 파일 {len(replies)}개 / 송장 {sum(len(r) for _,_,r in replies)}줄 / 매칭 {len({p['track'] for p in plan})}건 / 문제 {len(problems)}건")
+
+# 5) 입력
+results = []
+if APPLY and plan:
+    vid = env["COUPANG_VENDOR_ID"]
+    cp = [p for p in plan if p["key"].startswith("C")]
+    if cp:
+        path = f"/v2/providers/openapi/apis/api/v4/vendors/{vid}/orders/invoices"
+        dtos = []
+        for p in cp:
+            oid, vit = p["key"][1:].split("-")
+            dtos.append({"shipmentBoxId": int(p["ack"][1:]), "orderId": int(oid), "vendorItemId": int(vit),
+                         "deliveryCompanyCode": p["carrier"], "invoiceNumber": p["track"],
+                         "splitShipping": False, "preSplitShipped": False, "estimatedShippingDate": ""})
+        for i in range(0, len(dtos), 50):
+            d = datetime.now(timezone.utc).strftime("%y%m%dT%H%M%SZ")
+            sig = hmac.new(env["COUPANG_SECRET_KEY"].encode(), (d + "POST" + path).encode(), hashlib.sha256).hexdigest()
+            r = requests.post("https://api-gateway.coupang.com" + path, json={"vendorId": vid, "orderSheetInvoiceApplyDtos": dtos[i:i+50]},
+                headers={"Authorization": f"CEA algorithm=HmacSHA256, access-key={env['COUPANG_ACCESS_KEY']}, signed-date={d}, signature={sig}",
+                         "Content-Type": "application/json;charset=UTF-8"}, timeout=20)
+            try:
+                rl = r.json().get("data", {}).get("responseList", [])
+                okb = {x.get("shipmentBoxId") for x in rl if x.get("succeed")}
+            except Exception:
+                rl, okb = [], set()
+            for dt in dtos[i:i+50]:
+                ok = dt["shipmentBoxId"] in okb
+                results.append(("쿠팡", dt["invoiceNumber"], ok))
+            print("쿠팡 송장:", r.status_code, "성공", len(okb), "/", len(dtos[i:i+50]), "" if okb else r.text[:200])
+    nv = [p for p in plan if p["key"].startswith("N")]
+    if nv:
+        ts = str(int((time.time() - 3) * 1000)); cid = env["NAVER_COMMERCE_CLIENT_ID"]
+        hashed = bcrypt.hashpw((cid + "_" + ts).encode(), env["NAVER_COMMERCE_CLIENT_SECRET"].encode())
+        tok = requests.post("https://api.commerce.naver.com/external/v1/oauth2/token", data={"client_id": cid, "timestamp": ts,
+            "client_secret_sign": base64.b64encode(hashed).decode(), "grant_type": "client_credentials", "type": "SELF"}, timeout=15).json()["access_token"]
+        now = datetime.now(KST).isoformat(timespec="milliseconds")
+        body = {"dispatchProductOrders": [{"productOrderId": p["key"][1:], "deliveryMethod": "DELIVERY",
+                "deliveryCompanyCode": p["carrier"], "trackingNumber": p["track"], "dispatchDate": now} for p in nv]}
+        r = requests.post("https://api.commerce.naver.com/external/v1/pay-order/seller/product-orders/dispatch",
+            headers={"Authorization": "Bearer " + tok}, json=body, timeout=20)
+        try:
+            sp = r.json().get("data", {}).get("successProductOrderIds", [])
+            ok_ids = {x if isinstance(x, str) else str(x.get("productOrderId")) for x in sp}
+        except Exception:
+            ok_ids = set()
+        for p in nv: results.append(("네이버", p["track"], p["key"][1:] in ok_ids))
+        print("네이버 송장:", r.status_code, r.text[:300])
+    with open(DONE, "a", encoding="utf-8") as f:
+        for _, t, ok in results:
+            if ok: f.write(t + "\n")
+
+# 6) 대표 Gmail로 보고 (개인정보 가림)
+lines = [("[실제 입력]" if APPLY else "[매칭만 - 입력 안 함]"),
+         f"답장 파일 {len(replies)}개, 매칭 {len({p['track'] for p in plan})}건, 확인필요 {len(problems)}건", ""]
+for sup in EMAILS:
+    ps = [p for p in plan if p["sup"] == sup]
+    if ps: lines.append(f"{sup} ({CARRIER_NAME[CARRIER.get(sup,'HANJIN')]}): {len({p['track'] for p in ps})}건")
+    for p in ps: lines.append(f"  - {p['name'][:1]}** / {str(p['product'])[:25]} / {'쿠팡' if p['key'][0]=='C' else '네이버'} / {p['track']}")
+if results:
+    lines += ["", f"입력 성공 {sum(1 for r in results if r[2])} / 실패 {sum(1 for r in results if not r[2])}"]
+    lines += [f"  실패: {k} {t}" for k, t, ok in results if not ok]
+if problems: lines += ["", "확인 필요:"] + ["  - " + x for x in problems]
+print("\n".join(lines))
+me = env["NAVER_MAIL_ID"] + "@naver.com"
+m = EmailMessage(); m["From"] = me; m["To"] = "enochou5050@gmail.com"
+m["Subject"] = f"[녹의숲 송장] {datetime.now(KST):%Y%m%d} " + ("입력 결과" if APPLY else "매칭 확인") + (" - 확인필요" if problems or any(not r[2] for r in results) else "")
+m.set_content("\n".join(lines))
+with smtplib.SMTP_SSL("smtp.naver.com", 465) as s: s.login(me, env["NAVER_MAIL_APP_PW"]); s.send_message(m)
