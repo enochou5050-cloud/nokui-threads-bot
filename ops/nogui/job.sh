@@ -1,5 +1,4 @@
-# 6회차 한웅큼 담당자 메일 변경 (2026-12-09)
-set -e
+# 7회차 전체 테스트 실행 (2026-12-09 02:09)
 cd /opt/nogui-order
-sed -i 's/"한웅큼": "enoch5050@naver.com"/"한웅큼": "cyc7027@naver.com"/' send_orders.py
-grep -n 'SUP = ' send_orders.py
+grep TEST_MODE .env | sed 's/=.*1$/=1 (테스트 모드)/'
+./run_orders.sh
