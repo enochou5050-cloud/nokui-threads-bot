@@ -57,3 +57,77 @@ https://www.threads.com/@im_g_apple/post/DWnsTmwk_62
 https://www.threads.com/@jakmok.tv/post/DIsrollJDTF
 https://www.threads.com/@comegoods/post/DQBxksGER6D
 https://www.threads.com/@won_bohum/post/DgYqRr6Ert-
+
+## 2026-12-08 3차 조사 (21:4x, 팀장 요청 213801·214002: 상위글 첫 줄 20개 이상 유형별 정리)
+
+### 조사 방법과 한계
+1. 웹 검색으로 노출된 쓰레드 농산물·먹거리·쌈채소 계정 글 24개의 첫 줄을 모음.
+2. 반응 수(조회·좋아요·답글)는 클라우드에서 threads.com 글을 열 수 없어 하나도 확인하지 못함. 아래 표의 반응 칸은 모두 "확인 불가". 검색에 노출됐다는 것만 알 수 있음.
+3. 그래서 "어느 유형이 몇 배 잘 된다"는 말은 못 함. 유형별로 자주 보이는 것, 우리 규칙(지어내기·좋아요 구걸·가격 금지)과 맞는지로만 판단함.
+
+### 첫 줄 모음 (계정 / 첫 줄 요약 / 유형 / 우리 사용 여부)
+1. honey_sweet_farm / 솎음 상추가 뭔지 아는 스친 있어? → 식감 설명 / 낯선 이름 질문형 / 사용(와사비나도 처음 듣는 사람이 많음)
+2. farmoni_dreamfarmer2010 / 한국의 칼솟타다 함양파 / 아는 것에 빗대기 / 사용(끝맛이 와사비처럼 찡)
+3. bu_sa_sorry / 맛있는 사과 고르는 법? 그냥 저 믿으세요 / 고르는 기준·확신형 / 사용(쌈채소 고르는 기준)
+4. healty_fourseasonsmarket / 혹시 햇사레 복숭아 좋아하는 스치니? / 조건형 부르기 / 사용
+5. witchsjam / 단감 좋아하는 할배입맛 스치니들 혹시 있어? 난 사실 단감 별로 / 조건형+솔직 고백 / 구조만 참고
+6. p_pp_each_s / 혹시 사과 좋아하는 사람 있어? ... 좋아요 한 번만 / 조건형+미끼 / 조건형만, 좋아요 부탁·재구매 수치는 금지
+7. nayana.moongi / 삼겹살 구울 때 이거 넣으라는 거 알려준 스치니 절 받아 / 정체 숨긴 발견형 / 남이 알려줬다는 설정은 지어내기라 금지, '이거' 숨기기만 참고
+8. jjalterview / 스친이들 삼겹살 취향은? / 진짜 갈리는 선택형 / 사용
+9. faranhama / 고구마 줄거리 많이 따 먹으면 고구마 안 달려? / 진짜 궁금한 질문 / 참고
+10. ga_ggultem / 문디목딱고구마 레시피 모르는 사람 없죠?! / 먹는 법형 / 사용(밥·라면 곁들임)
+11. smart.berry.farm / 오늘두 상큼달달한 딸기 수확 중 / 수확 현장 실황 / 사용(하우스 영상)
+12. sandle._.hae / 농부의 꽃다발 (냉이) / 감성 장면형 / 참고
+13. goldfarm0503 / 봄에 바쁜 농부가 일 지휘합니다 / 농장 일상 유머 영상 / 참고
+14. ssunnypong / 안녕? 난 쌈녀라고 해 (싸움 no, 쌈채소 ok) / 말장난 자기소개 / 참고
+15. arbo_farm / 스레드 하면서 소농가들과 소통하고 있어 / 관계형 / 참고
+16. comegoods / 누구는 스레드에서 판매글 쓰지 마라더라고 / 판매 고민 공감형 / 참고(사실 범위 안에서만)
+17. farm_papa_ / 진짜 속상하네... 어떻게 하면 알릴 수 있지? + 좋아요 부탁 / 감정 호소+미끼 / 금지(좋아요 구걸)
+18. good_farm1000 / 큰일이야 ㅠㅠ 가격을 내렸어 / 감정 호소+가격 / 금지(가격·할인)
+19. ddong_jaengi1 / 농사는 결국 수확이 말해준다 (수확량 수치) / 후기·수치형 / 금지(수치·후기 지어내기)
+20. woo_chang111 / 내과의사가 삼겹살집에서 회식을 한다면?? / 전문가 상황형 / 금지(건강 표현)
+21. mabellebeauty_tarotsaju / 스레드에서 맨날 속아도 사과 사진에 반해 5킬로 주문 / 소비자 글: 사진이 구매를 부름 / 첫 장 사진 신경 쓰는 근거
+22. kim_sueun / 고구마를 구웠어 주문한 고구마... / 구매자 후기 장면 / 우리가 쓰면 지어내기, 금지
+23. jakmok.tv (답글) / 스친이 건강한 맛 좋아하구나! 수확 직후 발송 / 댓글에서 산지 발송 강조 / 사장님 댓글 답글용으로 참고
+24. iam_eokjun / 광고비 없이 쓰레드에서 판매 / 사진·영상 후킹이 중요하다는 경험담 / 9장 캐러셀 유지 근거
+
+### 같이 본 분석 글
+1. 오픈애즈 11/30 '조회수는 나오는데 왜 안 팔릴까': 상품명을 지워도 어디에나 붙는 공감 글은 안 팔림. 한 글에 한 가지 불편(사용 상황)을 깊게. 칼럼의 가상 비교에서 사용 상황 글이 조회는 적어도 주문율이 높았음(가상 수치라고 명시됨).
+   → 우리 글에 '고기 먹다 느끼해질 때', '라면에 곁들일 것' 같은 사용 상황을 하나씩 박음.
+
+### 12/9~12/12 첫 줄 수정 (결재 3차 반영)
+1. 12/9 07:20 이 글 보이시나요 → 와사비나 들어본 치니 있어?? (낯선 이름 질문형, 1번)
+2. 12/9 21:00 삼겹살 vs 목살 유지(갈리는 선택형, 8번), '사장은 못 골랐어요' → '정답은 없어요'
+3. 12/10 07:20 하우스 문 열면 → 밖은 한겨울인데 하우스 안은 이렇게 초록이에요 (현장 실황 11번, 인스타 12/9 하우스 글·주간 테마와 연결)
+4. 12/10 21:00 라면 → 겨울 밤 라면 끓이는 치니 (조건형 4번 + 먹는 법 10번)
+5. 12/11 07:20 경고형 → 쌈채소 고를 때 이 두 개만 보면 돼요 (고르는 기준형 3번), 첫 장 d4_1 세척 사진
+6. 12/11 21:00 쌈파 vs 그냥파 → 몇 점 먹고 입이 느끼해질 때 있지?? (불편 콕 집기, 오픈애즈)
+7. 12/12 07:20 주말 약속 → 고기 약속 잡히면 쌈채소 담당은 누가 해?? (상황 부르기, 주말 배송 약속 표현 제거)
+8. 12/12 21:00 이름 맞히기 → 쌈 싸 먹는 채소인데 끝맛이 와사비처럼 찡하다면?? (빗대기형 2번)
+
+### 출처
+https://www.threads.com/@honey_sweet_farm/post/DXRiNDhk6Kk
+https://www.threads.com/@farmoni_dreamfarmer2010/post/DBgJbM6TTgp
+https://threads.com/@bu_sa_sorry/post/DWnsTmwk_62
+https://www.threads.com/@healty_fourseasonsmarket/post/DafmLu1j4Ks
+https://www.threads.com/@witchsjam/post/DA3zaUkTCZP
+https://www.threads.com/@p_pp_each_s/post/DZPvxeUk06L
+https://www.threads.com/@nayana.moongi/post/DXB0zuIEWFn
+https://www.threads.com/@jjalterview/post/DIbGZRaR4w2
+https://www.threads.com/@faranhama/post/Dar-24kEjtS
+https://www.threads.com/@ga_ggultem/post/DUMqE-dks2f
+https://www.threads.com/@smart.berry.farm/post/DZOS-OMknvO
+https://www.threads.com/@sandle._.hae/post/DTtwiN5kh7x
+https://www.threads.com/@goldfarm0503/post/DW73E-8kpQg
+https://www.threads.com/@ssunnypong/post/DJjKL-JSabs
+https://www.threads.com/@arbo_farm/post/DaZORqRma8w
+https://www.threads.com/@comegoods/post/DQBxksGER6D
+https://www.threads.com/@farm_papa_/post/DbSyduhHQtw
+https://www.threads.com/@good_farm1000/post/DTIEvOOkU9I
+https://www.threads.com/@ddong_jaengi1/post/DaRvM5AD7Zv
+https://www.threads.com/@woo_chang111/post/DHqJW5RPTKL
+https://www.threads.com/@mabellebeauty_tarotsaju/post/Dei5NCIH9Zi
+https://www.threads.com/@kim_sueun/post/DSTaditEk2L
+https://www.threads.com/@jakmok.tv/post/DIsrollJDTF
+https://www.threads.com/@iam_eokjun/post/DDd-NejPBYN
+https://www.openads.co.kr/content/contentDetail?contsId=21470
