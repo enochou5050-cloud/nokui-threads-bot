@@ -131,3 +131,52 @@ https://www.threads.com/@kim_sueun/post/DSTaditEk2L
 https://www.threads.com/@jakmok.tv/post/DIsrollJDTF
 https://www.threads.com/@iam_eokjun/post/DDd-NejPBYN
 https://www.openads.co.kr/content/contentDetail?contsId=21470
+
+## 2026-12-08 3차 보강: 반응 유도 미끼형 첫 줄 (팀장 요청 214500, 사장님 "미끼 문구도 같이 조사")
+
+### 메타 기준 (확인한 것만)
+1. 페이스북 공식 발표(2017-12): 좋아요·공유·태그·댓글·투표를 시키는 글("양자리면 좋아요 눌러" 같은)을 노출에서 낮추고, 이런 글을 반복하는 페이지는 더 강하게 낮춤. 예외: 도움·조언·추천을 요청하는 글은 영향 없음.
+2. 쓰레드 책임자 모세리(2024-10): 쓰레드에 미끼 글이 늘어 통제 중이라고 밝힘. 모든 답글이 좋은 신호는 아니라고 함. 쓰레드용 세부 기준은 공개된 게 없음(메타 투명성 센터 미끼 페이지는 본문을 열지 못해 확인 못 함).
+3. 마케팅 업체 글(1kreach 등)의 "억제되는 문구 목록·도달 몇 % 감소"는 메타 공식 출처가 없어 참고만 함.
+
+### 쓰레드에서 찾은 미끼형 사례 (반응 수는 모두 확인 불가)
+1. p_pp_each_s / 혹시 사과 좋아하는 사람 있어? ... 다들 내리다가 이 글 보면 좋아요 한 번만 눌러줘 / 좋아요 요청
+2. farm_papa_ / 진짜 속상하네... 고구마 좋아하는 스친들 있으면 좋아요 한 번씩만 부탁해 / 감정 호소+좋아요 요청
+3. good_farm1000 / 큰일이야 가격을 내렸어... 사과 좋아하는 스치니 있다면 하트라도 부탁해 / 가격+하트 요청
+4. foodlab_kr / 스친이들 네임드 과일 리스트... 지금 바로 저장해!! / 저장 요청(실제 정보 목록이 있는 글)
+5. witchsjam / 단감 좋아하는 스치니들 혹시 있어? ... [농장정보 댓글에..] / 정보를 댓글로 미루기
+6. note.and_ (답글) / 스치니 글이 나한테 닿았어! / '이 글 보이면·닿으면' 알고리즘 문화
+7. masigguma__ (레퍼런스, reference/masigguma.md) / 이 글 보이시나요·끝까지 봐줘 류 / 알고리즘 유도
+8. 우리 계정 12/6 21:00 / 이 글 끝까지 봐줘, 끝까지 봤으면 운명이야 / 알고리즘 유도 (이미 게시됨)
+
+### 판단: 피할 표현과 쓸 만한 변형
+피할 표현 (메타 기준 1에 바로 걸리거나 우리 금지 규칙과 겹침)
+1. 좋아요·하트 눌러줘, 공유해줘, 친구 태그해 (좋아요 구걸은 원래 금지)
+2. 이 글 보이시나요, 보이면 운명, 끝까지 봐줘 (내용과 상관없는 알고리즘 유도)
+3. 댓글로 A/B 적어줘, 댓글에 OO 쓰면 (투표·댓글 시키기)
+4. 정보가 없는데 저장해 (저장 요청은 실제 쓸모 있는 정보 글에서만, 그래도 문구로 시키지 않음)
+
+쓸 만한 변형 (메타 예외·공통 분석과 맞음)
+1. 진짜 의견이 갈리는 질문으로 끝내기: "치니는 어느 쪽이야??" (댓글로 쓰라고 시키지 않음)
+2. 경험 묻기: "라면에 김치 말고 곁들여본 거 있어??"
+3. 추천·조언 요청(메타 예외): "고기 쌈 조합 치니들 추천 있어?"
+4. 조건형 부르기: "고기 굽다 입이 느끼해지는 치니" (특정 상황인 사람을 부름)
+5. 정보형은 저장하라는 말 없이 내용으로: "쌈채소 고를 때 이 두 개만 보면 돼요"
+
+### 결론 (사장님 결재로 정함)
+1. 미끼형은 쓰지 않는 쪽을 제안. 근거: 메타가 공식적으로 노출을 낮추는 유형이고 반복하면 계정 전체가 불리해짐, 우리 자료로는 미끼형이 더 잘 된다는 숫자를 확인할 수 없음.
+2. 3차 결재 8건 미끼 문구 0개. 12/9 21:00 답글 "댓글로 알려줘"는 투표 시키기로 읽힐 수 있어 "치니는 어느 쪽이야??"로 바꿈.
+3. 보류 중 12/14 21:00 "댓글로 맞혀봐", 12/22 21:00 "댓글로 원픽 알려줘"는 다음 묶음 결재 때 같은 방식으로 고침.
+
+### 출처
+https://about.fb.com/news/2017/12/news-feed-fyi-fighting-engagement-bait-on-facebook/
+https://tech.yahoo.com/general/articles/meta-promises-fix-threads-engagement-175201998.html
+https://businessinsider.in/tech/news/metas-head-of-threads-shares-advice-about-how-and-when-to-post-as-the-debate-swirls-around-engagement-bait/amp_articleshow/114227410.cms
+https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/engagement-bait/
+https://1kreach.com/blog/engagement-bait-2026-prompts-platforms-suppress-still-working
+https://www.threads.com/@p_pp_each_s/post/DZPvxeUk06L
+https://www.threads.com/@farm_papa_/post/DbSyduhHQtw
+https://www.threads.com/@good_farm1000/post/DTIEvOOkU9I
+https://www.threads.com/@foodlab_kr/post/DbP5tqjCXsr
+https://www.threads.com/@witchsjam/post/DA3zaUkTCZP
+https://www.threads.com/@note.and_/post/Db4NF6mE3Ns
