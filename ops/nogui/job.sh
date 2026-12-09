@@ -1,11 +1,16 @@
-# 23회차 정산·손익 프로그램 설치 + 오늘 봄담은꽃 출고분으로 시험(메일 없음) (2026-12-09 18:40)
+# 24회차 저녁 자동 실행(평일 21:30 송장 입력 → 정산·손익) 설치, 오늘은 수동 (2026-12-09)
 set -e
 cd /opt/nogui-order
-B=https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src; T=$(date +%s)
-for f in pricelist.py tracking.py settle.py; do curl -fsSL "$B/$f?t=$T" -o $f.new && mv $f.new $f; done
-./venv/bin/python -c "import ast;[ast.parse(open(f).read()) for f in ['pricelist.py','tracking.py','settle.py']];print('문법 OK')"
-echo "== 원가표 다시 읽기(원가·배송비·박스비 포함)"; ./venv/bin/python fetch_pricelist.py
-./venv/bin/python -c "import json;c=json.load(open('config.json'));i=[x for x in c['items'] if '천냥금' in x['name']][0];print(i['name'],i['cost'],i['ship'],i['box'])"
-echo "== 오늘 입력한 송장 출고 기록 채우기"; ./venv/bin/python tracking.py --record-done
-wc -l < shipped.jsonl
-echo "== 정산·손익 계산(메일 없음)"; ./venv/bin/python settle.py --nomail
+cat > run_evening.sh <<'SH'
+#!/usr/bin/env bash
+# 거래처 송장 답장 → 쿠팡·네이버 송장 입력 → 출고 기준 정산·손익 → 대표 Gmail '[녹의숲 손익]'
+cd /opt/nogui-order || exit 1
+echo "===== $(date '+%F %T')"
+if [ -f "skip_evening_$(date +%Y%m%d)" ]; then echo "오늘 저녁은 수동 처리"; exit 0; fi
+./venv/bin/python tracking.py --apply
+./venv/bin/python settle.py
+SH
+chmod +x run_evening.sh
+touch skip_evening_20261209
+echo '30 21 * * 1-5 root /opt/nogui-order/run_evening.sh >> /opt/nogui-order/evening.log 2>&1' > /etc/cron.d/nogui-evening
+ls /etc/cron.d/; cat /etc/cron.d/nogui-evening /etc/cron.d/nogui-order
