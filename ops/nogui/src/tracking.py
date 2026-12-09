@@ -15,6 +15,8 @@ cfg = json.load(open(D + "/config.json", encoding="utf-8")) if os.path.exists(D 
 EMAILS = cfg["emails"] or {"봄담은꽃": "seo910411@gmail.com", "한웅큼": "cyc7027@naver.com", "소현정식품": "9987shj@naver.com"}
 CARRIER = {"봄담은꽃": "CJGLS", "한웅큼": "HANJIN", "소현정식품": "HANJIN"}   # 쿠팡·네이버 공통 코드
 CARRIER_NAME = {"CJGLS": "CJ대한통운", "HANJIN": "한진택배"}
+IGNORE_FILE = ["생화"]                 # 마인드플뢰르 꽃다발 = 대표가 직접 처리(다른 사업자)
+IGNORE_PRODUCT = ["마인드플뢰르"]
 DONE = D + "/tracking_done.txt"
 done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
 
@@ -98,6 +100,7 @@ for sup, addr in EMAILS.items():
         for part in msg.walk():
             fn = dec(part.get_filename() or "")
             if not fn.lower().endswith((".xlsx", ".xlsm")): continue
+            if any(k in fn for k in IGNORE_FILE): continue   # 다른 사업자(꽃다발) 파일은 건너뜀
             try:
                 wb = load_xlsx(part.get_payload(decode=True))
                 rows = [r for ws in wb for r in parse_sheet(ws)]
@@ -112,6 +115,7 @@ for sup, fn, rows in replies:
     if not rows: problems.append(f"{sup} '{fn}': 송장번호를 찾지 못함(양식 확인 필요)"); continue
     for t in rows:
         if t["track"] in done: continue
+        if any(k in str(t["product"]) for k in IGNORE_PRODUCT): continue
         c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
              and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))]
         if len(c) > 1 and t["product"]:
