@@ -13,6 +13,11 @@ def tokens(name):
     toks = [t for t in re.split(r"[\s,()\[\]/]+", n) if t and t not in STOP and not t.isdigit()]
     return [norm(t) for t in toks if norm(t)]
 
+def num(v):
+    t = re.sub(r"[^\d.\-]", "", str(v or ""))
+    try: return float(t) if t not in ("", "-", ".") else 0.0
+    except ValueError: return 0.0
+
 def parse(path):
     wb = openpyxl.load_workbook(path, data_only=True)
     items, emails = [], {}
@@ -32,7 +37,9 @@ def parse(path):
                     alts = [tokens(a) for a in kw.split(",")] if kw else [tokens(name)]
                     alts = [a for a in alts if a]
                     if alts:
-                        items.append({"name": name, "supplier": short(sup), "soldout": "품절" in note, "alts": alts})
+                        g = lambda k: num(r2[ci[k]]) if k in ci and ci[k] < len(r2) else 0.0
+                        items.append({"name": name, "supplier": short(sup), "soldout": "품절" in note, "alts": alts,
+                                      "cost": g("원가"), "ship": g("배송비"), "box": g("박스 개당 원가")})
             elif "거래처명" in cells and any("mail" in c.lower() for c in cells):
                 ni = cells.index("거래처명"); ei = next(k for k, c in enumerate(cells) if "mail" in c.lower())
                 for r2 in rows[i + 1:]:

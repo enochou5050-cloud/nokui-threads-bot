@@ -10,6 +10,8 @@ import openpyxl, requests, bcrypt
 
 D = "/opt/nogui-order"; KST = timezone(timedelta(hours=9))
 APPLY = "--apply" in sys.argv
+RECORD = "--record-done" in sys.argv     # 이미 입력한 송장을 출고 기록(shipped.jsonl)에 채워 넣기(입력·메일 없음)
+SHIPPED = "/opt/nogui-order/shipped.jsonl"
 env = dict(l.strip().split("=", 1) for l in open(D + "/.env", encoding="utf-8") if "=" in l and not l.startswith("#"))
 cfg = json.load(open(D + "/config.json", encoding="utf-8")) if os.path.exists(D + "/config.json") else {"emails": {}}
 EMAILS = cfg["emails"] or {"봄담은꽃": "seo910411@gmail.com", "한웅큼": "cyc7027@naver.com", "소현정식품": "9987shj@naver.com"}
@@ -38,7 +40,7 @@ for f in sorted(glob.glob(D + "/발주서_테스트_*_*.ids")):
     for r, i in zip(rows, ids):
         if "\t" not in i: continue
         k, a = i.split("\t")
-        sent.append({"sup": m.group(2), "product": r[0], "name": nm(r[2]), "phone": digits(r[3]), "key": k, "ack": a})
+        sent.append({"sup": m.group(2), "product": r[0], "qty": int(float(r[1] or 1)), "name": nm(r[2]), "phone": digits(r[3]), "key": k, "ack": a, "platform": r[7] if len(r) > 7 else ""})
 # 같은 주문키 중복 제거(재분류로 생긴 사본)
 seen = {}; [seen.setdefault(s["key"], s) for s in sent]; sent = list(seen.values())
 
@@ -72,11 +74,13 @@ def parse_sheet(ws):
             ni = next((j for j in range(b, len(sub)) if sub[j] == "이름"), None)
             pis = [j for j in range(b, min(b + 7, len(sub))) if sub[j] in ("연락처", "안심번호", "휴대폰번호")]
             pi_ = h.index("내품명1") if "내품명1" in h else None
+            ai = None
             start = hi + 2
         else:                                             # 봄담은꽃: 1줄 머리글
             ni = h.index("이름") if "이름" in h else None
             pis = [j for j, c in enumerate(h) if "전화" in c or "연락처" in c]
             pi_ = 0
+            ai = next((j for j, c in enumerate(h) if j != ti and c and re.fullmatch(r"[\d,.\s]+", c)), None)  # 합계 칸 = 줄별 금액 열
             start = hi + 1
         if ni is None: continue
         for r in rows[start:]:
@@ -85,7 +89,8 @@ def parse_sheet(ws):
             if len(t) < 10 or not r[ni]: continue
             pre = [re.split(r"\*", r[j])[0] for j in pis if r[j]]
             out.append({"track": t, "name": nm(r[ni]), "phones": [digits(p) for p in pre if len(digits(p)) >= 6],
-                        "product": r[pi_] if pi_ is not None and pi_ < len(r) else ""})
+                        "product": r[pi_] if pi_ is not None and pi_ < len(r) else "",
+                        "amount": float(digits(r[ai]) or 0) if ai is not None and ai < len(r) else None})
         break
     return out
 
@@ -110,11 +115,12 @@ for sup, addr in EMAILS.items():
 M.logout()
 
 # 4) 매칭
-plan, problems = [], []
+plan, problems, sup_lines = [], [], set()
 for sup, fn, rows in replies:
     if not rows: problems.append(f"{sup} '{fn}': 송장번호를 찾지 못함(양식 확인 필요)"); continue
     for t in rows:
-        if t["track"] in done: continue
+        if t["track"] in done and not RECORD: continue
+        if RECORD and t["track"] not in done: continue
         if any(k in str(t["product"]) for k in IGNORE_PRODUCT): continue
         c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
              and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))]
@@ -124,8 +130,31 @@ for sup, fn, rows in replies:
         keys = {s["ack"] for s in c}
         if len(keys) == 1:
             for s in c: plan.append({**s, "track": t["track"], "carrier": CARRIER.get(sup, "HANJIN")})
+            if t.get("amount") is not None: sup_lines.add((sup, t["track"], str(t["product"])[:40], t["amount"]))
         else:
             problems.append(f"{sup} 송장 {t['track']}: {t['name'][:1]}** " + ("주문을 못 찾음" if not c else f"후보 {len(keys)}건이라 보류"))
+
+_u = {}; [_u.setdefault(p["key"], p) for p in plan]; plan = list(_u.values())   # 한 박스 여러 줄 중복 제거
+sup_amt = {}
+for sup_, tr, _, amt in sup_lines: sup_amt[tr] = sup_amt.get(tr, 0) + amt
+
+def record_shipped(rows):
+    have = set()
+    if os.path.exists(SHIPPED):
+        for l in open(SHIPPED, encoding="utf-8"):
+            try: have.add(json.loads(l)["key"])
+            except Exception: pass
+    today = datetime.now(KST).strftime("%Y%m%d"); n = 0
+    with open(SHIPPED, "a", encoding="utf-8") as f:
+        for p in rows:
+            if p["key"] in have: continue
+            f.write(json.dumps({"date": today, "sup": p["sup"], "product": p["product"], "qty": p.get("qty", 1), "platform": p.get("platform", ""),
+                                "key": p["key"], "ack": p["ack"], "track": p["track"], "carrier": p["carrier"],
+                                "sup_amount_track": sup_amt.get(p["track"])}, ensure_ascii=False) + "\n"); n += 1
+    print("출고 기록 추가:", n, "건")
+
+if RECORD:
+    record_shipped(plan); sys.exit(0)
 
 print(f"답장 파일 {len(replies)}개 / 송장 {sum(len(r) for _,_,r in replies)}줄 / 매칭 {len({p['track'] for p in plan})}건 / 문제 {len(problems)}건")
 
@@ -178,6 +207,8 @@ if APPLY and plan:
     with open(DONE, "a", encoding="utf-8") as f:
         for _, t, ok in results:
             if ok: f.write(t + "\n")
+    okt = {t for _, t, ok in results if ok}
+    record_shipped([p for p in plan if p["track"] in okt])
 
 # 6) 대표 Gmail로 보고 (개인정보 가림)
 lines = [("[실제 입력]" if APPLY else "[매칭만 - 입력 안 함]"),
