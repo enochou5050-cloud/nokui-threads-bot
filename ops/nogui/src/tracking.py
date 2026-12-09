@@ -40,6 +40,24 @@ for f in sorted(glob.glob(D + "/발주서_테스트_*_*.ids")):
 # 같은 주문키 중복 제거(재분류로 생긴 사본)
 seen = {}; [seen.setdefault(s["key"], s) for s in sent]; sent = list(seen.values())
 
+def load_xlsx(data):
+    """서식 정보가 깨진 엑셀(openpyxl IndexError)은 서식을 지우고 다시 읽음"""
+    try:
+        return openpyxl.load_workbook(io.BytesIO(data), data_only=True)
+    except (IndexError, KeyError, ValueError):
+        import zipfile
+        src = zipfile.ZipFile(io.BytesIO(data)); buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as dst:
+            for it in src.infolist():
+                b = src.read(it.filename)
+                if it.filename.startswith("xl/worksheets/") and it.filename.endswith(".xml"):
+                    b = re.sub(rb'(<c\b[^>]*?)\s+s="\d+"', rb"\1", b)
+                    b = re.sub(rb'(<row\b[^>]*?)\s+s="\d+"', rb"\1", b)
+                    b = re.sub(rb'(<col\b[^>]*?)\s+style="\d+"', rb"\1", b)
+                dst.writestr(it, b)
+        buf.seek(0)
+        return openpyxl.load_workbook(buf, data_only=True)
+
 # 2) 송장 파일 해석 (봄담은꽃 표 / 한진 상세내역 둘 다)
 def parse_sheet(ws):
     rows = [[("" if c is None else str(c).strip()) for c in r] for r in ws.iter_rows(values_only=True)]
@@ -82,7 +100,7 @@ for sup, addr in EMAILS.items():
             fn = dec(part.get_filename() or "")
             if not fn.lower().endswith((".xlsx", ".xlsm")): continue
             try:
-                wb = openpyxl.load_workbook(io.BytesIO(part.get_payload(decode=True)), data_only=True)
+                wb = load_xlsx(part.get_payload(decode=True))
                 rows = [r for ws in wb for r in parse_sheet(ws)]
             except Exception as e:
                 rows = []; print(sup, fn, "읽기 실패:", type(e).__name__)
