@@ -51,9 +51,8 @@ def load_xlsx(data):
             for it in src.infolist():
                 b = src.read(it.filename)
                 if it.filename.startswith("xl/worksheets/") and it.filename.endswith(".xml"):
-                    b = re.sub(rb'(<c\b[^>]*?)\s+s="\d+"', rb"\1", b)
-                    b = re.sub(rb'(<row\b[^>]*?)\s+s="\d+"', rb"\1", b)
-                    b = re.sub(rb'(<col\b[^>]*?)\s+style="\d+"', rb"\1", b)
+                    b = re.sub(rb'\s+s="\d+"', b"", b)          # 셀·행 서식 번호 제거(접두어 x: 등 모든 태그)
+                    b = re.sub(rb'\s+style="\d+"', b"", b)
                 dst.writestr(it, b)
         buf.seek(0)
         return openpyxl.load_workbook(buf, data_only=True)
