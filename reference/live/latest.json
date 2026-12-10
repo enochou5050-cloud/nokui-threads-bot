@@ -1,11 +1,11 @@
 {
- "at": "2026-12-09 18:57 KST",
+ "at": "2026-12-10 09:10 KST",
  "account": {
-  "views": 1707,
-  "likes": 5,
-  "replies": 0,
-  "reposts": 2,
-  "followers_count": 177
+  "views": 1804,
+  "likes": 9,
+  "replies": 3,
+  "reposts": 4,
+  "followers_count": 178
  },
  "posts": [
   {
@@ -15,10 +15,10 @@
    "text": "쓰레드가 사람 살린다.\n스친이들 정말 고마워\n쓰레드의 힘이 이정도였다니..\n\n리뷰작업 단 1도 안하고 리뷰평점 4.7점인 채소\n와사비향이 나는 상추 궁금하지 않아?\n스친이들은 주문 후 배송메세지에 쓰레드 적어주면\n주인장이 더 챙겨넣습니다. 감사합니다 꾸벅..!",
    "permalink": "https://www.threads.com/@nokui_soup/post/DguOMoSlD-V",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 170,
-   "likes": 5,
+   "views": 228,
+   "likes": 7,
    "replies": 0,
-   "reposts": 2,
+   "reposts": 4,
    "quotes": 0,
    "shares": 0
   },
@@ -29,8 +29,8 @@
    "text": "왜 이름이 와사비나냐면..\n\n먹어보면 바로 알아요 🫢",
    "permalink": "https://www.threads.com/@nokui_soup/post/Dgr_001mQqq",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 522,
-   "likes": 13,
+   "views": 541,
+   "likes": 14,
    "replies": 3,
    "reposts": 0,
    "quotes": 0,
@@ -57,9 +57,9 @@
    "text": "와사비나 사장입니다\n\n오리고기 먹을 때 이거 같이 먹지 마세요\n한 마리로 절대 안 끝납니다",
    "permalink": "https://www.threads.com/@nokui_soup/post/DgpbCKWj8Sk",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 1516,
+   "views": 1519,
    "likes": 27,
-   "replies": 11,
+   "replies": 12,
    "reposts": 0,
    "quotes": 0,
    "shares": 0
@@ -141,7 +141,7 @@
    "text": "아니 사장님...\n\n이건 좀 심하잖아요.....",
    "permalink": "https://www.threads.com/@nokui_soup/post/DgjFIWnAGaC",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 64,
+   "views": 66,
    "likes": 3,
    "replies": 2,
    "reposts": 0,
@@ -169,7 +169,7 @@
    "text": "불금 메뉴\n\n1. 삼겹살\n2. 치킨\n3. 라면\n\n치니들은 몇 번???",
    "permalink": "https://www.threads.com/@nokui_soup/post/Dghsrt6GTrf",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 352,
+   "views": 353,
    "likes": 12,
    "replies": 7,
    "reposts": 0,
@@ -205,7 +205,7 @@
    "text": "와사비나 고추냉이 상추 파는 사람인데\n저희 상추 정말 맛있습니다\n시작한지 얼마 안돼서인지..\n주문이 없어서 조심스레\n스레드 켰습니다,,,\n300g 9,000원인데\n알싸하고 톡 쏘는맛이 삼겹살에 딱 입니다,,\n지나가다 하트라도 부탁합니다ㅠㅠ",
    "permalink": "https://www.threads.com/@nokui_soup/post/Dgfb_FIktO6",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 4778,
+   "views": 4781,
    "likes": 156,
    "replies": 34,
    "reposts": 19,
@@ -415,7 +415,7 @@
    "text": "와사비나 사장입니다\n\n주말에 캠핑 가시는 분들\n이거 절대 챙겨 가지 마세요",
    "permalink": "https://www.threads.com/@nokui_soup/post/DgQvuo2lKsf",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 714,
+   "views": 715,
    "likes": 2,
    "replies": 1,
    "reposts": 0,
@@ -425,12 +425,12 @@
  ],
  "search": {},
  "errors": [
-  "검색 '쌈채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AllD9CAOEEgHxUNM9noW7je\"}}",
-  "검색 '삼겹살 쌈': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AEh9SY5uP_JxLOOcLkxStlP\"}}",
-  "검색 '와사비나': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AxsvaLMP-yRQvbLsV8eK73m\"}}",
-  "검색 '고추냉이상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"Ar5zwFoTMOLdTzP1DT1gzHi\"}}",
-  "검색 '상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AXrLl7QCXu1r5omCdixvMls\"}}",
-  "검색 '농부 직거래': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AasApu9ozXbTFoG4U1DtzD5\"}}",
-  "검색 '제철 채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AEUAHTFa4jPheTzQpTp1_AV\"}}"
+  "검색 '쌈채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ACbkxXABYUXv0UNDm0qTuLB\"}}",
+  "검색 '삼겹살 쌈': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ABahi5jKdTlZbf127M1zYmv\"}}",
+  "검색 '와사비나': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ALrBgpH3ILOg-vRHiVMb_hi\"}}",
+  "검색 '고추냉이상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AFpNd_NmWPLKs6xiHj_CIU3\"}}",
+  "검색 '상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"A40yflDdZKA-cgBwPp0IOUj\"}}",
+  "검색 '농부 직거래': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AHTo6G9SM1-X_l487jS8pWM\"}}",
+  "검색 '제철 채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"A-1bqpC_sCXeDbK_XT-cKK4\"}}"
  ]
 }
