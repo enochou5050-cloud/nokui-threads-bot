@@ -1,17 +1,17 @@
-# 27회차 발주 완료 메일에 거래처별 줄 수 표시 (2026-12-10)
-set -e
+# 28회차 봄담은꽃 12/10 송장 확인(입력 안 함) (2026-12-11 10:17)
 cd /opt/nogui-order
-cp send_orders.py send_orders.py.bak27
-python3 - <<'PY'
-p='/opt/nogui-order/send_orders.py'; s=open(p,encoding='utf-8').read()
-old='''lines = ([chg, ""] if chg else []) + [f"발주 메일: {done}줄 발송",'''
-new='''persup = []
-for _sup in SUP:
-    _f = f"{latest}_{_sup}.ids"
-    if os.path.exists(_f):
-        _n = len([l for l in open(_f, encoding="utf-8").read().splitlines() if l.strip()])
-        if _n: persup.append(f"- {_sup}: {_n}줄")
-lines = ([chg, ""] if chg else []) + persup + [f"발주 메일: {done}줄 발송",'''
-assert s.count(old)==1; s=s.replace(old,new); open(p,'w',encoding='utf-8').write(s)
+./venv/bin/python - <<'PY'
+import imaplib, email, re
+from email.header import decode_header
+env = dict(l.strip().split("=",1) for l in open(".env",encoding="utf-8") if "=" in l and not l.startswith("#"))
+dec = lambda s: "".join(b.decode(c or "utf-8","replace") if isinstance(b,bytes) else b for b,c in decode_header(s or ""))
+M = imaplib.IMAP4_SSL("imap.naver.com", 993); M.login(env["NAVER_MAIL_ID"], env["NAVER_MAIL_APP_PW"]); M.select("INBOX", readonly=True)
+_, d = M.search(None, '(FROM "seo910411@gmail.com" SINCE 09-Dec-2026)')
+for num in d[0].split():
+    _, h = M.fetch(num, "(BODY.PEEK[HEADER.FIELDS (SUBJECT DATE)])"); m = email.message_from_bytes(h[0][1])
+    _, b = M.fetch(num, "(BODYSTRUCTURE)")
+    print("메일:", m.get("Date"), "|", dec(m.get("Subject")), "|", re.findall(r'"name" "([^"]+)"', b[0].decode("utf-8","replace"))[:4])
+M.logout()
 PY
-./venv/bin/python -c "import ast;ast.parse(open('send_orders.py').read());print('문법 OK')"
+echo "== 매칭(입력 안 함)"
+./venv/bin/python tracking.py
