@@ -112,6 +112,22 @@ for sup, addr in EMAILS.items():
             except Exception as e:
                 rows = []; print(sup, fn, "읽기 실패:", type(e).__name__)
             replies.append((sup, fn, rows))
+# 카톡 등으로 받은 거래처 송장 파일을 대표 Gmail에서 '[녹의숲 송장전달] <거래처>' 제목으로 보낸 것도 읽음
+_, data = M.search(None, f'(FROM "enochou5050@gmail.com" SINCE {since})')
+for num in data[0].split():
+    _, m = M.fetch(num, "(RFC822)"); msg = email.message_from_bytes(m[0][1])
+    subj = dec(msg.get("Subject"))
+    if "녹의숲 송장전달" not in subj: continue
+    sup = next((x for x in EMAILS if x in subj), None)
+    if not sup: continue
+    for part in msg.walk():
+        fn = dec(part.get_filename() or "")
+        if not fn.lower().endswith((".xlsx", ".xlsm")) or any(k in fn for k in IGNORE_FILE): continue
+        try:
+            wb = load_xlsx(part.get_payload(decode=True)); rows = [r for ws in wb for r in parse_sheet(ws)]
+        except Exception as e:
+            rows = []; print(sup, fn, "(전달) 읽기 실패:", type(e).__name__)
+        replies.append((sup, fn + " (전달)", rows))
 M.logout()
 
 # 4) 매칭
