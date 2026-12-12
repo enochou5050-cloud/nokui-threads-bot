@@ -35,12 +35,21 @@ for f in sorted(glob.glob(D + "/발주서_테스트_*_*.ids")):
     if datetime.strptime(m.group(1), "%Y%m%d").replace(tzinfo=KST) < datetime.now(KST) - timedelta(days=10): continue
     x = f[:-4] + ".xlsx"
     if not os.path.exists(x): continue
-    ids = open(f, encoding="utf-8").read().splitlines()
     rows = list(openpyxl.load_workbook(x).active.iter_rows(min_row=2, values_only=True))
+    rj = f[:-4] + ".rows.json"
+    if os.path.exists(rj):     # 묶음 발주(한 줄에 주문 여러 건) 이후 파일
+        for n, (r, orders) in enumerate(zip(rows, json.load(open(rj, encoding="utf-8")))):
+            for o in orders:
+                if o.get("key"):
+                    sent.append({"sup": m.group(2), "product": o["product"], "qty": int(o.get("qty") or 1), "name": nm(r[2]), "phone": digits(r[3]),
+                                 "key": o["key"], "ack": o["ack"], "platform": o.get("platform", ""), "grp": f"{f}#{n}"})
+        continue
+    ids = open(f, encoding="utf-8").read().splitlines()
     for r, i in zip(rows, ids):
         if "\t" not in i: continue
         k, a = i.split("\t")
-        sent.append({"sup": m.group(2), "product": r[0], "qty": int(float(r[1] or 1)), "name": nm(r[2]), "phone": digits(r[3]), "key": k, "ack": a, "platform": r[7] if len(r) > 7 else ""})
+        sent.append({"sup": m.group(2), "product": r[0], "qty": int(float(r[1] or 1)), "name": nm(r[2]), "phone": digits(r[3]), "key": k, "ack": a,
+                     "platform": r[7] if len(r) > 7 else "", "grp": a})
 # 같은 주문키 중복 제거(재분류로 생긴 사본)
 seen = {}; [seen.setdefault(s["key"], s) for s in sent]; sent = list(seen.values())
 
@@ -140,10 +149,15 @@ for sup, fn, rows in replies:
         if any(k in str(t["product"]) for k in IGNORE_PRODUCT): continue
         c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
              and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))]
-        if len(c) > 1 and t["product"]:
-            c2 = [s for s in c if any(w in nm(s["product"]) for w in re.findall(r"[가-힣]{2,}", t["product"]))]
-            c = c2 or c
-        keys = {s["ack"] for s in c}
+        # 박스(발주서 한 줄) 단위로 묶어서 판단: 묶음 줄이면 그 안의 주문 모두에 같은 송장
+        grps = {}
+        for s in c: grps.setdefault(s["grp"], []).append(s)
+        if len(grps) > 1 and t["product"]:
+            words = re.findall(r"[가-힣]{2,}", t["product"])
+            g2 = {g: v for g, v in grps.items() if any(any(w in nm(s["product"]) for w in words) for s in v)}
+            grps = g2 or grps
+        keys = set(grps)
+        c = [s for v in grps.values() for s in v]
         if len(keys) == 1:
             for s in c: plan.append({**s, "track": t["track"], "carrier": CARRIER.get(sup, "HANJIN")})
             if t.get("amount") is not None: sup_lines.add((sup, t["track"], str(t["product"])[:40], t["amount"]))

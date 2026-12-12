@@ -1,4 +1,6 @@
-"""원가표(최신 원가표_YYYYMMDD.xlsx)를 읽어 품목→거래처, 품절, 거래처 이메일을 만든다."""
+"""원가표를 읽어 품목→거래처, 품절, 원가, 거래처 이메일을 만든다.
+새 양식(녹의숲 원가표.xlsx): 시트 '쿠팡'·'네이버'(시트 이름 = 판매처), 시트마다 '수수료율' 칸, 시트 '거래처'(메일).
+예전 양식(시트 하나)은 판매처 '공통'으로 읽는다."""
 import re, json, openpyxl
 
 STOP = {"소품", "랜덤", "모종", "씨앗", "소형", "중형", "대형", "세트", "화분", "생화"}
@@ -18,11 +20,25 @@ def num(v):
     try: return float(t) if t not in ("", "-", ".") else 0.0
     except ValueError: return 0.0
 
+PLATFORMS = ("쿠팡", "네이버")
+def sheet_platform(title):
+    return next((p for p in PLATFORMS if p in str(title)), "공통")
+def sheet_fee(rows):
+    for r in rows[:5]:
+        for j, c in enumerate(r):
+            if c is not None and "수수료율" in str(c):
+                for v in r[j + 1:]:
+                    if v is None or str(v).strip() == "": continue
+                    f = num(v)
+                    return f / 100 if f > 1 else f
+    return None
+
 def parse(path):
     wb = openpyxl.load_workbook(path, data_only=True)
     items, emails = [], {}
     for ws in wb:
         rows = list(ws.iter_rows(values_only=True))
+        plat, fee = sheet_platform(ws.title), sheet_fee(rows)
         for i, r in enumerate(rows):
             cells = [str(c).strip() if c is not None else "" for c in r]
             if "품명" in cells and "거래처명" in cells:
@@ -39,7 +55,8 @@ def parse(path):
                     if alts:
                         g = lambda k: num(r2[ci[k]]) if k in ci and ci[k] < len(r2) else 0.0
                         items.append({"name": name, "supplier": short(sup), "soldout": "품절" in note, "alts": alts,
-                                      "cost": g("원가"), "ship": g("배송비"), "box": g("박스 개당 원가")})
+                                      "cost": g("원가"), "ship": g("배송비"), "box": g("박스 개당 원가"),
+                                      "price": g("판매금액"), "platform": plat, "fee": fee if fee is not None else 0.10})
             elif "거래처명" in cells and any("mail" in c.lower() for c in cells):
                 ni = cells.index("거래처명"); ei = next(k for k, c in enumerate(cells) if "mail" in c.lower())
                 for r2 in rows[i + 1:]:
@@ -48,12 +65,25 @@ def parse(path):
                         emails[short(c2[ni])] = c2[ei]
     return {"items": items, "emails": emails}
 
-def match(cfg, product):
+def candidates(cfg, platform=None):
+    """주문 판매처 시트의 품목만. 그 판매처 시트가 아예 없으면(예전 원가표) 전체."""
+    its = cfg["items"]
+    if platform in PLATFORMS and any(i.get("platform") == platform for i in its):
+        return [i for i in its if i.get("platform") in (platform, "공통", None)]
+    return its
+
+def match(cfg, product, platform=None):
     p = norm(product); best, score = None, 0
-    for it in cfg["items"]:
+    for it in candidates(cfg, platform):
         for alt in it["alts"]:
             if all(t in p for t in alt):
                 sc = sum(len(t) for t in alt)
                 if sc > score: best, score = it, sc
     if not best: return "미분류", None
     return ("품절확인" if best["soldout"] else best["supplier"]), best["name"]
+
+def find(cfg, product, platform=None):
+    """match와 같은 기준으로 원가표 품목(dict)을 돌려줌. 없으면 None"""
+    _, name = match(cfg, product, platform)
+    if not name: return None
+    return next((i for i in candidates(cfg, platform) if i["name"] == name), None)
