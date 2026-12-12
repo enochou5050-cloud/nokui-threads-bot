@@ -81,6 +81,7 @@ for r in rows:
     item = P.find(cfg, r["product"], plat); iname = item["name"] if item else None
     if not item: warn.append(f"원가표({plat})에서 못 찾음: {r['product'][:30]} (원가 0으로 계산)")
     elif item["cost"] == 0: warn.append(f"원가가 0원: [{plat}] {iname}")
+    if item and item.get("_fallback"): warn.append(f"{plat} 시트에 없어 {item.get('platform')} 시트 원가로 계산: {iname} — 원가표 {plat} 시트에 추가 필요")
     q = int(r.get("qty") or 1)
     sale = cp_price.get(r["key"]) if r["key"].startswith("C") else nv_price.get(r["key"])
     if sale is None: warn.append(f"결제금액 못 가져옴: {r['product'][:30]}"); sale = 0

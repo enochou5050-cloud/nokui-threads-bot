@@ -72,18 +72,28 @@ def candidates(cfg, platform=None):
         return [i for i in its if i.get("platform") in (platform, "공통", None)]
     return its
 
-def match(cfg, product, platform=None):
-    p = norm(product); best, score = None, 0
-    for it in candidates(cfg, platform):
+def _best(items, p):
+    best, score = None, 0
+    for it in items:
         for alt in it["alts"]:
             if all(t in p for t in alt):
                 sc = sum(len(t) for t in alt)
                 if sc > score: best, score = it, sc
-    if not best: return "미분류", None
-    return ("품절확인" if best["soldout"] else best["supplier"]), best["name"]
+    return best
 
 def find(cfg, product, platform=None):
-    """match와 같은 기준으로 원가표 품목(dict)을 돌려줌. 없으면 None"""
-    _, name = match(cfg, product, platform)
-    if not name: return None
-    return next((i for i in candidates(cfg, platform) if i["name"] == name), None)
+    """주문 판매처 시트에서 먼저 찾고, 없으면 다른 시트에서 찾음(발주가 멈추지 않게).
+    다른 시트에서 찾은 경우 item['_fallback'] = True"""
+    p = norm(product)
+    own = candidates(cfg, platform)
+    it = _best(own, p)
+    if it: return it
+    if own is not cfg["items"]:
+        it = _best(cfg["items"], p)
+        if it: return {**it, "_fallback": True}
+    return None
+
+def match(cfg, product, platform=None):
+    it = find(cfg, product, platform)
+    if not it: return "미분류", None
+    return ("품절확인" if it["soldout"] else it["supplier"]), it["name"]
