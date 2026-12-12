@@ -75,9 +75,13 @@ def parse_sheet(ws):
     rows = [[("" if c is None else str(c).strip()) for c in r] for r in ws.iter_rows(values_only=True)]
     out = []
     for hi, h in enumerate(rows):
-        tcol = next((k for k in ("운송장번호", "송장번호", "출고번호") if k in h), None)   # 원진농원: '출고번호' 칸에 송장번호
+        tcol = next((k for k in ("운송장번호", "송장번호", "출고번호") if k in h), None)
         if not tcol: continue
         ti = h.index(tcol)
+        if "받으시는 분" in h:   # 원진농원: 우리 발주서 양식에 송장번호를 넣어 보냄. 실제로는 '받는분담당자' 칸에 들어옴
+            for k in ("운송장번호", "송장번호", "출고번호", "받는분담당자"):
+                if k in h and any(10 <= len(digits(r[h.index(k)])) <= 14 for r in rows[hi + 1:] if h.index(k) < len(r)):
+                    ti = h.index(k); break
         sub = rows[hi + 1] if hi + 1 < len(rows) else []
         if "받는분" in h and sub:                        # 한진: 2줄 머리글
             b = h.index("받는분")
@@ -86,7 +90,7 @@ def parse_sheet(ws):
             pi_ = h.index("내품명1") if "내품명1" in h else None
             ai = None
             start = hi + 2
-        elif "받으시는 분" in h:                           # 원진농원: 우리 발주서 양식 + 출고번호
+        elif "받으시는 분" in h:                           # 원진농원: 우리 발주서 양식 + 송장번호 칸
             ni = h.index("받으시는 분")
             pis = [j for j, c in enumerate(h) if c in ("받으시는 분 전화", "받는분핸드폰")]
             pi_ = h.index("품목명") if "품목명" in h else (h.index("내품명1") if "내품명1" in h else None)

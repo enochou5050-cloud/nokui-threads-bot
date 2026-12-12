@@ -1,39 +1,28 @@
-# 42회차 원진농원 송장 파일 칸 구조 확인 — 값은 숫자 자릿수 모양만 출력 (2026-12-12 23:30)
+# 43회차 원진농원 송장(받는분담당자 칸) 읽기 + 확인 — 이름·전화·주소 출력 안 함 (2026-12-12 23:40)
+set -e
 cd /opt/nogui-order
+R="https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src"
+curl -fsSL "$R/tracking.py?t=$(date +%s)" -o tracking.py.new
+./venv/bin/python -c "import ast;ast.parse(open('tracking.py.new').read())"; mv tracking.py.new tracking.py
 cat > /tmp/wj.py <<'PY'
-import imaplib, email, re, io
+import imaplib, email, re, sys, io
 from email.header import decode_header
 import openpyxl
 D="/opt/nogui-order"
 env=dict(l.strip().split("=",1) for l in open(D+"/.env",encoding="utf-8") if "=" in l and not l.startswith("#"))
 def dec(s): return "".join(b.decode(cs or "utf-8","replace") if isinstance(b,bytes) else b for b,cs in decode_header(s or ""))
-def shape(v):
-    s=str(v).strip()
-    if not s: return ""
-    d=re.sub(r"\D","",s)
-    if d and len(d)>=6 and len(d)>=len(s)-3: return f"숫자{len(d)}자리({d[:2]}..)"
-    if re.search(r"[가-힣]",s): return f"글자{len(s)}"
-    return f"기타{len(s)}"
+src=open(D+"/tracking.py",encoding="utf-8").read()
+ns={}; exec(src[src.index("def load_xlsx"):src.index("# 3) 네이버 메일에서")], {**globals(), "re":re, "io":io, "openpyxl":openpyxl, "digits":lambda s: re.sub(r"\D","",str(s or "")), "nm":lambda s: re.sub(r"\s","",str(s or ""))}, ns)
 M=imaplib.IMAP4_SSL("imap.naver.com",993); M.login(env["NAVER_MAIL_ID"],env["NAVER_MAIL_APP_PW"]); M.select("INBOX",readonly=True)
 _,data=M.search(None,'(FROM "cjo3305@naver.com")')
-for num in data[0].split()[-3:]:
+for num in data[0].split()[-5:]:
     _,m=M.fetch(num,"(RFC822)"); msg=email.message_from_bytes(m[0][1])
-    print("\n---",msg.get("Date")[:16], "| 본문 일부:", re.sub(r"\d","#", (msg.get_payload(decode=True) or b"").decode("utf-8","replace")[:0]))
     for part in msg.walk():
-        ct=part.get_content_type()
-        if ct=="text/plain" and not part.get_filename():
-            t=part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8","replace")
-            print("  본문(숫자는 #):", re.sub(r"\d","#",t.strip())[:200].replace("\n"," / "))
         fn=dec(part.get_filename() or "")
         if not fn.lower().endswith((".xlsx",".xlsm")): continue
-        wb=openpyxl.load_workbook(io.BytesIO(part.get_payload(decode=True)),data_only=True)
-        for ws in wb:
-            rows=list(ws.iter_rows(values_only=True))
-            print("  시트",ws.title,"행",len(rows),"열",ws.max_column)
-            for j in range(ws.max_column):
-                h=str(rows[0][j]).strip() if rows and j<len(rows[0]) and rows[0][j] is not None else "(빈 머리글)"
-                vals=[shape(r[j]) for r in rows[1:] if j<len(r) and r[j] is not None]
-                print(f"   열{j+1} {h}: {sorted(set(vals))[:4]}")
+        got=[r for ws in ns["load_xlsx"](part.get_payload(decode=True)) for r in ns["parse_sheet"](ws)]
+        print(msg.get("Date")[:16], "| 읽은 송장", len(got), "줄 | 송장 자릿수·앞2:", sorted({(len(g["track"]), g["track"][:2]) for g in got}),
+              "| 전화 있음", bool(got) and all(g["phones"] for g in got), "| 품명 있음", bool(got) and all(g["product"] for g in got))
 M.logout()
 PY
 ./venv/bin/python /tmp/wj.py; rm -f /tmp/wj.py
