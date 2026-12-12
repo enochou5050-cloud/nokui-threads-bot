@@ -1,35 +1,26 @@
-# 37회차 재테스트(36회차 테스트 파일 오류 수정) (2026-12-12 11:35)
+# 38회차 원진농원(한진) 추가 + 주문 수집 범위 7일(오래 남은 결제완료 주문도 발주) + 미리보기 (2026-12-12 23:00)
 set -e
 cd /opt/nogui-order
 R="https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src"
-for f in pricelist.py settle.py; do
-  curl -fsSL "$R/$f?t=$(date +%s)" -o $f.new
-  ./venv/bin/python -c "import ast,sys;ast.parse(open(sys.argv[1]).read())" $f.new
-  mv $f.new $f
-done
-echo "===== 묶음·분류 테스트 (12/9, 12/10, 12/11 실제 주문 파일 사본)"
-for L in $(ls 발주서_테스트_*_*.xlsx | grep -E '_2026121[01]_[0-9]{4}\.xlsx$|_20261209_[0-9]{4}\.xlsx$' | sort); do
-  [ -f "${L%.xlsx}.ids" ] || continue
-  T=/tmp/splittest; rm -rf /tmp/splittest; mkdir -p $T
-  cp "$L" "${L%.xlsx}.ids" config.json $T/
-  sed "s#D = \"/opt/nogui-order\"#D = \"$T\"#" split_suppliers.py > $T/split.py
-  echo "--- $L"; ./venv/bin/python $T/split.py
-  ./venv/bin/python -c "
+cp tracking.py backup_20261212/tracking.py.38; cp collect_orders.py backup_20261212/collect_orders.py.38
+curl -fsSL "$R/tracking.py?t=$(date +%s)" -o tracking.py.new
+./venv/bin/python -c "import ast;ast.parse(open('tracking.py.new').read())"; mv tracking.py.new tracking.py
+grep -n "원진농원" tracking.py
+sed -i 's/frm = now - timedelta(hours=73) # 3일치(주말 포함)를 보고, 이미 발주한 주문은 아래에서 뺌/frm = now - timedelta(days=7) # 7일치를 보고(결제완료로 남은 주문까지), 이미 발주한 주문은 아래에서 뺌/' collect_orders.py
+grep -n "frm = now" collect_orders.py
+echo "===== 원가표 반영"
+./venv/bin/python fetch_pricelist.py
+echo "===== 월요일 발주 미리보기 (지금 결제완료 주문, 거래처에 안 보냄, 발주확인 안 누름)"
+T=/tmp/ct; rm -rf /tmp/ct; mkdir -p $T
+ln -s /opt/nogui-order/.env $T/.env; cp sent_ids.txt config.json $T/
+sed "s#D = \"/opt/nogui-order\"#D = \"$T\"#" collect_orders.py > $T/collect.py
+sed "s#D = \"/opt/nogui-order\"#D = \"$T\"#" split_suppliers.py > $T/split.py
+./venv/bin/python $T/collect.py | grep -v "발주서 파일"
+./venv/bin/python $T/split.py
+./venv/bin/python -c "
 import json,glob
-for f in sorted(glob.glob('$T/*.rows.json')):
-  rows=json.load(open(f)); s=f.rsplit('_',1)[-1].replace('.rows.json','')
-  for r in rows:
-    if len(r)>1: print('  묶음',s,':', ' + '.join(o['platform']+' '+o['product'][:18]+' '+str(o['qty'])+'개' for o in r))
-    if s in ('미분류','품절확인'): print('  ',s,':',r[0]['platform'],r[0]['product'][:40])"
-done
-echo "===== 손익 재계산 테스트"
-for d in 20261209 20261210 20261211; do
-  ./venv/bin/python settle.py --date $d --nomail --out /tmp/settletest > /dev/null
-  ./venv/bin/python -c "
-import json
-o=json.load(open('settle/정산손익_$d.json'));n=json.load(open('/tmp/settletest/정산손익_$d.json'))
-f=lambda t:'매출 %(sale)s 정산 %(settle)s 박스 %(box)s 수수료 %(fee)s 이익 %(profit)s'%{k:int(t[k]) for k in t if k!='margin'}
-print('$d 전:',f(o['total']));print('$d 후:',f(n['total']))
-for k,v in n['suppliers'].items(): print('   ',k,'정산',int(v['settle']),'거래처파일',v['sup_total'],'차이',v['diff'])
-print('   경고:',n['warn'])"
-done
+for f in sorted(glob.glob('$T/*_*_*_*.rows.json')):
+  s=f.rsplit('_',1)[-1].replace('.rows.json','')
+  for r in json.load(open(f)):
+    print(' ',s,'|',' + '.join(o['platform']+' '+o['product'][:30]+' '+str(o['qty'])+'개' for o in r))"
+rm -rf /tmp/ct

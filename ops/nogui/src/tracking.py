@@ -15,7 +15,7 @@ SHIPPED = "/opt/nogui-order/shipped.jsonl"
 env = dict(l.strip().split("=", 1) for l in open(D + "/.env", encoding="utf-8") if "=" in l and not l.startswith("#"))
 cfg = json.load(open(D + "/config.json", encoding="utf-8")) if os.path.exists(D + "/config.json") else {"emails": {}}
 EMAILS = cfg["emails"] or {"봄담은꽃": "seo910411@gmail.com", "한웅큼": "cyc7027@naver.com", "소현정식품": "9987shj@naver.com"}
-CARRIER = {"봄담은꽃": "CJGLS", "한웅큼": "HANJIN", "소현정식품": "HANJIN"}   # 쿠팡·네이버 공통 코드
+CARRIER = {"봄담은꽃": "CJGLS", "한웅큼": "HANJIN", "소현정식품": "HANJIN", "원진농원": "HANJIN"}   # 쿠팡·네이버 공통 코드
 CARRIER_NAME = {"CJGLS": "CJ대한통운", "HANJIN": "한진택배"}
 IGNORE_FILE = ["생화"]                 # 마인드플뢰르 꽃다발 = 대표가 직접 처리(다른 사업자)
 IGNORE_PRODUCT = ["마인드플뢰르"]
