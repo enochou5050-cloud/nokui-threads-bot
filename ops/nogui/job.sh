@@ -1,4 +1,4 @@
-# 36회차 네이버 시트에 없는 상품은 쿠팡 시트로 대신 찾기(발주 멈춤 방지) + 재테스트 (2026-12-12 11:25)
+# 37회차 재테스트(36회차 테스트 파일 오류 수정) (2026-12-12 11:35)
 set -e
 cd /opt/nogui-order
 R="https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src"
@@ -9,6 +9,7 @@ for f in pricelist.py settle.py; do
 done
 echo "===== 묶음·분류 테스트 (12/9, 12/10, 12/11 실제 주문 파일 사본)"
 for L in $(ls 발주서_테스트_*_*.xlsx | grep -E '_2026121[01]_[0-9]{4}\.xlsx$|_20261209_[0-9]{4}\.xlsx$' | sort); do
+  [ -f "${L%.xlsx}.ids" ] || continue
   T=/tmp/splittest; rm -rf /tmp/splittest; mkdir -p $T
   cp "$L" "${L%.xlsx}.ids" config.json $T/
   sed "s#D = \"/opt/nogui-order\"#D = \"$T\"#" split_suppliers.py > $T/split.py
