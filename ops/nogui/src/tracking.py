@@ -52,6 +52,14 @@ for f in sorted(glob.glob(D + "/발주서_테스트_*_*.ids")):
                      "platform": r[7] if len(r) > 7 else "", "grp": a})
 # 같은 주문키 중복 제거(재분류로 생긴 사본)
 seen = {}; [seen.setdefault(s["key"], s) for s in sent]; sent = list(seen.values())
+# 이미 출고(송장 입력)된 주문은 후보에서 뺌 — 단골이 같은 상품을 다시 주문해도 헷갈리지 않게
+_shipped_keys = set()
+if os.path.exists("/opt/nogui-order/shipped.jsonl"):
+    for _l in open("/opt/nogui-order/shipped.jsonl", encoding="utf-8"):
+        try: _shipped_keys.add(json.loads(_l)["key"])
+        except Exception: pass
+if not ("--record-done" in sys.argv):
+    sent = [s for s in sent if s["key"] not in _shipped_keys]
 
 def load_xlsx(data):
     """서식 정보가 깨진 엑셀(openpyxl IndexError)은 서식을 지우고 다시 읽음"""
