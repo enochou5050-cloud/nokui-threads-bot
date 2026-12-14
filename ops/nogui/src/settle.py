@@ -127,6 +127,8 @@ tot["margin"] = round(tot["profit"] / tot["sale"] * 100, 1) if tot["sale"] else 
 
 # --- 미출고: 발주 후 2일 지났는데 출고 기록 없는 품목 ---
 shipped_keys = set()
+if os.path.exists(D + "/cancelled.txt"):   # 취소된 주문은 미출고 알림에서 뺌
+    shipped_keys |= set(open(D + "/cancelled.txt", encoding="utf-8").read().split())
 if os.path.exists(D + "/shipped.jsonl"):
     for l in open(D + "/shipped.jsonl", encoding="utf-8"):
         try: shipped_keys.add(json.loads(l)["key"])
