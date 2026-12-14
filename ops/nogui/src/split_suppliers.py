@@ -71,6 +71,7 @@ for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True)):
 print("분류 기준:", cfg["source"] if cfg else "기본 분류표")
 for s, rs in out.items():
     boxes = merge(rs)
+    boxes.sort(key=lambda b: (str(b[0][0] or ""), str(b[0][2] or "")))   # 상품명 오름차순(같으면 받는 분 이름순) — 거래처가 보기 편하게
     wb = Workbook(); w = wb.active; w.append(head)
     for row, _ in boxes: w.append(list(row))
     wb.save(f"{base}_{s}.xlsx")
