@@ -58,8 +58,15 @@ if os.path.exists("/opt/nogui-order/shipped.jsonl"):
     for _l in open("/opt/nogui-order/shipped.jsonl", encoding="utf-8"):
         try: _shipped_keys.add(json.loads(_l)["key"])
         except Exception: pass
+sent_all = list(sent)   # 추가 박스 판단용(이미 출고된 주문 포함)
 if not ("--record-done" in sys.argv):
     sent = [s for s in sent if s["key"] not in _shipped_keys]
+EXTRA = D + "/extra_boxes.jsonl"     # 수량 2개 이상 주문을 거래처가 여러 박스로 나눠 보낸 추가 송장
+_extra_done = set()
+if os.path.exists(EXTRA):
+    for _l in open(EXTRA, encoding="utf-8"):
+        try: _extra_done.add(json.loads(_l)["track"])
+        except Exception: pass
 
 def load_xlsx(data):
     """서식 정보가 깨진 엑셀(openpyxl IndexError)은 서식을 지우고 다시 읽음"""
@@ -159,11 +166,11 @@ for num in data[0].split():
 M.logout()
 
 # 4) 매칭
-plan, problems, sup_lines = [], [], set()
+plan, problems, sup_lines, extras = [], [], set(), []
 for sup, fn, rows in replies:
     if not rows: problems.append(f"{sup} '{fn}': 송장번호를 찾지 못함(양식 확인 필요)"); continue
     for t in rows:
-        if t["track"] in done and not RECORD: continue
+        if (t["track"] in done or t["track"] in _extra_done) and not RECORD: continue
         if RECORD and t["track"] not in done: continue
         if any(k in str(t["product"]) for k in IGNORE_PRODUCT): continue
         c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
@@ -181,7 +188,18 @@ for sup, fn, rows in replies:
             for s in c: plan.append({**s, "track": t["track"], "carrier": CARRIER.get(sup, "HANJIN")})
             if t.get("amount") is not None: sup_lines.add((sup, t["track"], str(t["product"])[:40], t["amount"]))
         else:
-            problems.append(f"{sup} 송장 {t['track']}: {t['name'][:1]}** " + ("주문을 못 찾음" if not c else f"후보 {len(keys)}건이라 보류"))
+            # 못 찾은 송장: 같은 사람의 수량 2개 이상 주문(이미 송장 받은 것 포함)이 딱 하나면 '추가 박스'로 봄
+            mc = [s for s in sent_all if s["sup"] == sup and s["name"] == t["name"] and s.get("qty", 1) > 1
+                  and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))
+                  and (s["key"] in _shipped_keys or any(p["key"] == s["key"] for p in plan))]
+            if t["product"] and len({m["key"] for m in mc}) > 1:
+                words = re.findall(r"[가-힣]{2,}", t["product"])
+                mc = [m for m in mc if any(w in nm(m["product"]) for w in words)] or mc
+            if not c and len({m["key"] for m in mc}) == 1:
+                extras.append({"sup": sup, "key": mc[0]["key"], "product": mc[0]["product"], "platform": mc[0].get("platform", ""),
+                               "track": t["track"], "amount": t.get("amount")})
+            else:
+                problems.append(f"{sup} 송장 {t['track']}: {t['name'][:1]}** " + ("주문을 못 찾음" if not c else f"후보 {len(keys)}건이라 보류"))
 
 _u = {}; [_u.setdefault(p["key"], p) for p in plan]; plan = list(_u.values())   # 한 박스 여러 줄 중복 제거
 sup_amt = {}
@@ -258,6 +276,11 @@ if APPLY and plan:
             if ok: f.write(t + "\n")
     okt = {t for _, t, ok in results if ok}
     record_shipped([p for p in plan if p["track"] in okt])
+if APPLY and extras:
+    today = datetime.now(KST).strftime("%Y%m%d")
+    with open(EXTRA, "a", encoding="utf-8") as f:
+        for e in extras: f.write(json.dumps({"date": today, **e}, ensure_ascii=False) + "\n")
+    print("추가 박스 기록:", len(extras), "건")
 
 # 6) 대표 Gmail로 보고 (개인정보 가림)
 lines = [("[실제 입력]" if APPLY else "[매칭만 - 입력 안 함]"),
@@ -269,6 +292,7 @@ for sup in EMAILS:
 if results:
     lines += ["", f"입력 성공 {sum(1 for r in results if r[2])} / 실패 {sum(1 for r in results if not r[2])}"]
     lines += [f"  실패: {k} {t}" for k, t, ok in results if not ok]
+if extras: lines += ["", "추가 박스(수량 2개 이상 주문을 거래처가 나눠 보냄 — 배송비·박스비만 추가):"] + [f"  - {e['sup']} {e['track']} / {str(e['product'])[:25]}" for e in extras]
 if problems: lines += ["", "확인 필요:"] + ["  - " + x for x in problems]
 print("\n".join(lines))
 me = env["NAVER_MAIL_ID"] + "@naver.com"

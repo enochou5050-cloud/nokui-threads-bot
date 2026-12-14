@@ -97,6 +97,20 @@ for l in lines:
     b = s["boxes"].setdefault(l["track"], {"ship": 0, "box": 0})
     b["ship"] = max(b["ship"], l["ship_unit"]); b["box"] = max(b["box"], l["box_unit"])
     if l.get("sup_amount_track") is not None: s["sup_file"][l["track"]] = l["sup_amount_track"]
+# 추가 박스: 수량 2개 이상 주문을 거래처가 여러 박스로 나눠 보낸 송장 → 배송비·박스비만 더함
+extra_n = 0
+if os.path.exists(D + "/extra_boxes.jsonl"):
+    for l in open(D + "/extra_boxes.jsonl", encoding="utf-8"):
+        try: e = json.loads(l)
+        except Exception: continue
+        if e.get("date") != day: continue
+        plat = e.get("platform") or ("쿠팡" if e["key"].startswith("C") else "네이버")
+        it = P.find(cfg, e["product"], plat)
+        s = sups.setdefault(e["sup"], {"goods": 0, "ship": 0, "box": 0, "sale": 0, "fee": 0, "boxes": {}, "lines": 0, "qty": 0, "sup_file": {}})
+        s["boxes"][e["track"]] = {"ship": it["ship"] if it else 0, "box": it["box"] if it else 0}
+        if e.get("amount") is not None: s["sup_file"][e["track"]] = e["amount"]
+        extra_n += 1
+if extra_n: sale_note.append(f"추가 박스 {extra_n}개 포함(수량 2개 이상 주문을 거래처가 나눠 보냄, 배송비·박스비만 추가)")
 for name, s in sups.items():
     s["ship"] = sum(b["ship"] for b in s["boxes"].values()); s["box"] = sum(b["box"] for b in s["boxes"].values())
     s["settle"] = s["goods"] + s["ship"]                 # 거래처에 보낼 돈

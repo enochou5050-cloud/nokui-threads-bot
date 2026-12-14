@@ -1,13 +1,13 @@
-# 45회차 이미 출고된 주문은 송장 후보에서 제외 + 보류된 송장 입력 + 12/14 손익 다시 계산 (2026-12-14 23:00)
+# 46회차 수량 2개 이상 주문을 거래처가 나눠 보낸 '추가 박스' 반영 + 12/14 다시 계산 (2026-12-14 23:35)
 set -e
 cd /opt/nogui-order
 R="https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src"
-cp tracking.py backup_20261212/tracking.py.45
-curl -fsSL "$R/tracking.py?t=$(date +%s)" -o tracking.py.new
-./venv/bin/python -c "import ast;ast.parse(open('tracking.py.new').read())"; mv tracking.py.new tracking.py
-echo "===== 송장 입력"
-./venv/bin/python tracking.py --apply
-echo "===== 12/14 손익 다시 계산"
+cp tracking.py backup_20261212/tracking.py.46; cp settle.py backup_20261212/settle.py.46
+for f in tracking.py settle.py; do
+  curl -fsSL "$R/$f?t=$(date +%s)" -o $f.new
+  ./venv/bin/python -c "import ast,sys;ast.parse(open(sys.argv[1]).read())" $f.new; mv $f.new $f
+done
+echo "===== 송장 (추가 박스 기록)"
+./venv/bin/python tracking.py --apply | tail -12
+echo "===== 12/14 손익"
 ./venv/bin/python settle.py --date 20261214
-echo "===== 오늘 새벽 발주확인 기록"
-grep -n "발주확인\|쿠팡 실패\|쿠팡 오류" run.log | tail -8
