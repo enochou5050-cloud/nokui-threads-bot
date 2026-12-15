@@ -111,6 +111,15 @@ if os.path.exists(D + "/extra_boxes.jsonl"):
         if e.get("amount") is not None: s["sup_file"][e["track"]] = e["amount"]
         extra_n += 1
 if extra_n: sale_note.append(f"추가 박스 {extra_n}개 포함(수량 2개 이상 주문을 거래처가 나눠 보냄, 배송비·박스비만 추가)")
+# 결재용 품목표: 거래처별로 원가표 품목·판매처마다 수량·단가·원가 합계
+for l in lines:
+    s = sups[l["sup"]]; its = s.setdefault("items_map", {})
+    k = (l["item"] or str(l["product"])[:30], l["platform"], l["cost_unit"])
+    it = its.setdefault(k, {"item": k[0], "platform": k[1], "unit": k[2], "qty": 0, "orders": 0, "goods": 0})
+    it["qty"] += l["q"]; it["orders"] += 1; it["goods"] += l["cost_unit"] * l["q"]
+for name, s in sups.items():
+    s["items"] = sorted(s.pop("items_map", {}).values(), key=lambda x: (x["item"], x["platform"]))
+    s["ship_unit"] = sorted({b["ship"] for b in s["boxes"].values()})
 for name, s in sups.items():
     s["ship"] = sum(b["ship"] for b in s["boxes"].values()); s["box"] = sum(b["box"] for b in s["boxes"].values())
     s["settle"] = s["goods"] + s["ship"]                 # 거래처에 보낼 돈
