@@ -61,6 +61,10 @@ if os.path.exists("/opt/nogui-order/shipped.jsonl"):
 sent_all = list(sent)   # 추가 박스 판단용(이미 출고된 주문 포함)
 if not ("--record-done" in sys.argv):
     sent = [s for s in sent if s["key"] not in _shipped_keys]
+MANUAL = {}
+if os.path.exists(D + "/manual_map.txt"):
+    for _l in open(D + "/manual_map.txt", encoding="utf-8"):
+        if "\t" in _l and not _l.startswith("#"): _t, _k = _l.strip().split("\t")[:2]; MANUAL[_t] = _k
 EXTRA = D + "/extra_boxes.jsonl"     # 수량 2개 이상 주문을 거래처가 여러 박스로 나눠 보낸 추가 송장
 _extra_done = set()
 if os.path.exists(EXTRA):
@@ -175,6 +179,8 @@ for sup, fn, rows in replies:
         if any(k in str(t["product"]) for k in IGNORE_PRODUCT): continue
         c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
              and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))]
+        if t["track"] in MANUAL:   # 대표가 정해 준 짝(거래처가 이름·전화를 잘못 적은 경우): manual_map.txt '송장\t주문키'
+            c = [s for s in sent_all if s["key"] == MANUAL[t["track"]] and s["key"] not in _shipped_keys]
         if not c and t["phones"]:
             # 이름 표기가 달라도(오타 등) 전화번호 전체가 같고 성이 같거나 한 글자만 다르면 같은 주문으로 봄
             full = [p for p in t["phones"] if len(p) >= 10]
