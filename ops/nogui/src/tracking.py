@@ -175,6 +175,13 @@ for sup, fn, rows in replies:
         if any(k in str(t["product"]) for k in IGNORE_PRODUCT): continue
         c = [s for s in sent if s["sup"] == sup and s["name"] == t["name"]
              and (not t["phones"] or any(s["phone"].startswith(p) for p in t["phones"]))]
+        if not c and t["phones"]:
+            # 이름 표기가 달라도(오타 등) 전화번호 전체가 같고 성이 같거나 한 글자만 다르면 같은 주문으로 봄
+            full = [p for p in t["phones"] if len(p) >= 10]
+            c2 = [s for s in sent if s["sup"] == sup and full and s["phone"] in full and len(s["name"]) == len(t["name"])
+                  and sum(a != b for a, b in zip(s["name"], t["name"])) <= 1]
+            if len({s["grp"] for s in c2}) == 1:
+                c = c2; problems.append(f"{sup} 송장 {t['track']}: 거래처 표기 {t['name'][:1]}** ↔ 우리 주문 {c2[0]['name'][:1]}** (전화번호 같아서 입력함)")
         # 박스(발주서 한 줄) 단위로 묶어서 판단: 묶음 줄이면 그 안의 주문 모두에 같은 송장
         grps = {}
         for s in c: grps.setdefault(s["grp"], []).append(s)
@@ -249,6 +256,8 @@ if APPLY and plan:
                 okb = {x.get("shipmentBoxId") for x in rl if x.get("succeed")}
             except Exception:
                 rl, okb = [], set()
+            for x in rl:
+                if not x.get("succeed"): print("  쿠팡 거절:", x.get("shipmentBoxId"), x.get("resultCode"), x.get("resultMessage") or x.get("retryRequired"))
             for dt in dtos[i:i+50]:
                 ok = dt["shipmentBoxId"] in okb
                 results.append(("쿠팡", dt["invoiceNumber"], ok))
