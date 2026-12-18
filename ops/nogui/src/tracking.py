@@ -188,6 +188,22 @@ for sup, fn, rows in replies:
                   and sum(a != b for a, b in zip(s["name"], t["name"])) <= 1]
             if len({s["grp"] for s in c2}) == 1:
                 c = c2; problems.append(f"{sup} 송장 {t['track']}: 거래처 표기 {t['name'][:1]}** ↔ 우리 주문 {c2[0]['name'][:1]}** (전화번호 같아서 입력함)")
+        # 같은 손님의 여러 줄에서 거래처가 상품마다 박스를 나눠 보낸 경우: 상품명이 가장 잘 맞는 주문만 고름
+        if len({s["grp"] for s in c}) > 1 and t["product"]:
+            STOP = {"컨디션", "최상", "백화점", "식재용", "생화", "화분", "녹의숲", "모종", "키우기", "실내", "공기정화", "식물"}
+            words = [w for w in re.findall(r"[가-힣]{2,}", t["product"]) if w not in STOP]
+            sc = {s["key"]: sum(w in nm(s["product"]) for w in words) for s in c}
+            best = max(sc.values()) if sc else 0
+            top = [s for s in c if sc[s["key"]] == best] if best > 0 else []
+            if top and len({s["grp"] for s in top}) == 1:
+                if all(any(p["key"] == s["key"] for p in plan) for s in top):
+                    # 이미 송장을 받은 주문(수량 2개 이상)을 거래처가 박스를 나눠 보냄 → 추가 박스
+                    if any(s.get("qty", 1) > 1 for s in top):
+                        extras.append({"sup": sup, "key": top[0]["key"], "product": top[0]["product"], "platform": top[0].get("platform", ""),
+                                       "track": t["track"], "amount": t.get("amount")})
+                        continue
+                else:
+                    c = [s for s in top if not any(p["key"] == s["key"] for p in plan)]
         # 박스(발주서 한 줄) 단위로 묶어서 판단: 묶음 줄이면 그 안의 주문 모두에 같은 송장
         grps = {}
         for s in c: grps.setdefault(s["grp"], []).append(s)
