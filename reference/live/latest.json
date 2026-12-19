@@ -1,7 +1,7 @@
 {
- "at": "2026-12-19 10:59 KST",
+ "at": "2026-12-19 23:02 KST",
  "account": {
-  "views": 31,
+  "views": 18,
   "likes": 0,
   "replies": 0,
   "reposts": 0,
@@ -71,7 +71,7 @@
    "text": "월요일 아침부터 \n다들 너무하시네요....\n지금 와사비맛이 나는 상추 하나 팔아보겠다고\n이러는 것 같아요?",
    "permalink": "https://www.threads.com/@nokui_soup/post/Dgog7pvki7L",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 476,
+   "views": 477,
    "likes": 13,
    "replies": 2,
    "reposts": 4,
@@ -169,7 +169,7 @@
    "text": "불금 메뉴\n\n1. 삼겹살\n2. 치킨\n3. 라면\n\n치니들은 몇 번???",
    "permalink": "https://www.threads.com/@nokui_soup/post/Dghsrt6GTrf",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 355,
+   "views": 356,
    "likes": 12,
    "replies": 7,
    "reposts": 0,
@@ -425,12 +425,12 @@
  ],
  "search": {},
  "errors": [
-  "검색 '쌈채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ABS793pDIPh4yQXvzFiNTeP\"}}",
-  "검색 '삼겹살 쌈': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ALMd_dm-8yR-KUdjScB6N9O\"}}",
-  "검색 '와사비나': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AK03UhJ8dEGy7SNWwbifOO2\"}}",
-  "검색 '고추냉이상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AZNgQWgXPHAvr7evFwmhhHq\"}}",
-  "검색 '상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"A6s24Wx0hRWWdfwuwdv2-S3\"}}",
-  "검색 '농부 직거래': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AxS57LMi-GVLXEOryK-MqC5\"}}",
-  "검색 '제철 채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AWxc7kg2SOWWdmhbBOC7Irh\"}}"
+  "검색 '쌈채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AH_DDn4YsSh131fc0oo5qTl\"}}",
+  "검색 '삼겹살 쌈': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AE2Cr5XrMvHLX5s7Ug39wLR\"}}",
+  "검색 '와사비나': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AjFHkz1fyBA9ElmYPpnsOUn\"}}",
+  "검색 '고추냉이상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"Ai8CJ7R5e-xV1dp_GmOz33w\"}}",
+  "검색 '상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ANNOKzkrffiRRzE8z9HimdP\"}}",
+  "검색 '농부 직거래': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AmeTnl_7RL0d5JDV1rWYsRR\"}}",
+  "검색 '제철 채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AKnITzhmIVhcMliYNMGIkqk\"}}"
  ]
 }

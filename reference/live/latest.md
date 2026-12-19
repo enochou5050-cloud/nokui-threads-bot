@@ -1,10 +1,10 @@
-# 쓰레드 실시간 현황 (2026-12-19 10:59 KST)
+# 쓰레드 실시간 현황 (2026-12-19 23:02 KST)
 
 자동 조회 결과 (scripts/monitor.py). 게시는 하지 않음.
 
 ## 우리 계정 최근 7일
 
-views: 31
+views: 18
 likes: 0
 replies: 0
 reposts: 0
@@ -23,11 +23,11 @@ followers_count: 179
 | 2026-12-02T08:27 | 스레드야 도와줘 .. | 683 | 25 | 8 | 7 |
 | 2026-12-01T12:07 | 와사비나 사장입니다 | 659 | 6 | 2 | 2 |
 | 2026-12-08T12:24 | 왜 이름이 와사비나냐면.. | 613 | 16 | 5 | 0 |
-| 2026-12-07T03:56 | 월요일 아침부터  | 476 | 13 | 2 | 4 |
+| 2026-12-07T03:56 | 월요일 아침부터  | 477 | 13 | 2 | 4 |
 | 2026-11-28T22:24 | 일요일 아침.. | 429 | 10 | 7 | 0 |
 | 2026-12-02T22:24 | 이 채소 | 372 | 7 | 5 | 0 |
 | 2026-11-29T12:24 | 내일 월요일이라 | 366 | 4 | 1 | 1 |
-| 2026-12-04T12:24 | 불금 메뉴 | 355 | 12 | 7 | 0 |
+| 2026-12-04T12:24 | 불금 메뉴 | 356 | 12 | 7 | 0 |
 | 2026-12-04T22:24 | 토요일 아침.. | 342 | 13 | 9 | 2 |
 | 2026-12-03T22:24 | 분명 경고했습니다.. | 331 | 7 | 3 | 0 |
 | 2026-12-07T22:24 | 날이 많이 추워졌죠 🥶 | 320 | 13 | 17 | 0 |
@@ -49,10 +49,10 @@ followers_count: 179
 
 ## 조회 오류 (권한 부족 등)
 
-1. 검색 '쌈채소': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"ABS793pDIPh4yQXvzFiNTeP"}}
-2. 검색 '삼겹살 쌈': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"ALMd_dm-8yR-KUdjScB6N9O"}}
-3. 검색 '와사비나': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AK03UhJ8dEGy7SNWwbifOO2"}}
-4. 검색 '고추냉이상추': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AZNgQWgXPHAvr7evFwmhhHq"}}
-5. 검색 '상추': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"A6s24Wx0hRWWdfwuwdv2-S3"}}
-6. 검색 '농부 직거래': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AxS57LMi-GVLXEOryK-MqC5"}}
-7. 검색 '제철 채소': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AWxc7kg2SOWWdmhbBOC7Irh"}}
+1. 검색 '쌈채소': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AH_DDn4YsSh131fc0oo5qTl"}}
+2. 검색 '삼겹살 쌈': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AE2Cr5XrMvHLX5s7Ug39wLR"}}
+3. 검색 '와사비나': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AjFHkz1fyBA9ElmYPpnsOUn"}}
+4. 검색 '고추냉이상추': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"Ai8CJ7R5e-xV1dp_GmOz33w"}}
+5. 검색 '상추': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"ANNOKzkrffiRRzE8z9HimdP"}}
+6. 검색 '농부 직거래': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AmeTnl_7RL0d5JDV1rWYsRR"}}
+7. 검색 '제철 채소': 403 {"error":{"message":"Application does not have permission for this action","code":10,"type":"THApiException","fbtrace_id":"AKnITzhmIVhcMliYNMGIkqk"}}
