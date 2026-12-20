@@ -1,12 +1,21 @@
-# 59회차 같은 손님 여러 줄을 거래처가 상품별 박스로 나눈 경우 상품명으로 매칭 + 김** 송장 3건 입력 + 12/18 손익 (2026-12-18 23:00)
+# 60회차 대표 지시: 지금 미출고로 잡힌 주문 전부 미출고 목록에서 제외 (2026-12-20 22:20)
 set -e
 cd /opt/nogui-order
-R="https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src"
-cp tracking.py backup_20261212/tracking.py.59
-curl -fsSL "$R/tracking.py?t=$(date +%s)" -o tracking.py.new
-./venv/bin/python -c "import ast;ast.parse(open('tracking.py.new').read())"; mv tracking.py.new tracking.py
-# 원진 12/16 아스파라거스: 쿠팡 이미 배송완료라 송장 입력 불가 → 매일 다시 시도하지 않게
-grep -qx 464027243002 tracking_done.txt || echo 464027243002 >> tracking_done.txt
-./venv/bin/python tracking.py --apply | tail -14
-echo "===== 12/18 손익"
-./venv/bin/python settle.py --date 20261218
+./venv/bin/python - <<'PY'
+import json, glob, re, os
+D="/opt/nogui-order"
+shipped={json.loads(l)["key"] for l in open(D+"/shipped.jsonl",encoding="utf-8")}
+canc=set(open(D+"/cancelled.txt").read().split()) if os.path.exists(D+"/cancelled.txt") else set()
+add=[]
+for f in sorted(glob.glob(D+"/발주서_테스트_*_*_*.ids")):
+    m=re.search(r"_(\d{8})_\d{4}_(.+)\.ids$",f)
+    if not m or m.group(2) in ("미분류","품절확인"): continue
+    rj=f[:-4]+".rows.json"
+    pairs=[(o["key"],o["product"]) for row in json.load(open(rj)) for o in row] if os.path.exists(rj) else [(l.split("\t")[0],"") for l in open(f).read().splitlines()]
+    for k,p in pairs:
+        if k and k not in shipped and k not in canc and k not in [a[0] for a in add]:
+            add.append((k,p,m.group(1),m.group(2)))
+with open(D+"/cancelled.txt","a") as fo:
+    for k,p,d,s in add: fo.write(k+"\n"); print("제외:",d,s,p[:30])
+print("미출고에서 제외:",len(add),"건")
+PY
