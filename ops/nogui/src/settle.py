@@ -74,18 +74,27 @@ if nv_ids:
     except Exception as e:
         sale_note.append(f"네이버 금액 조회 실패: {type(e).__name__}")
 
+MANUAL_PRICE = {}
+if os.path.exists(D + "/manual_orders.jsonl"):
+    for _l in open(D + "/manual_orders.jsonl", encoding="utf-8"):
+        try: _o = json.loads(_l); MANUAL_PRICE[_o["key"]] = float(_o.get("price") or 0)
+        except Exception: pass
 # --- 줄별 계산 ---
 lines, warn = [], []
 for r in rows:
-    plat = r.get("platform") or ("쿠팡" if r["key"].startswith("C") else "네이버")
+    plat = r.get("platform") or ("쿠팡" if r["key"].startswith("C") else "수동" if r["key"].startswith("M") else "네이버")
     item = P.find(cfg, r["product"], plat); iname = item["name"] if item else None
     if not item: warn.append(f"원가표({plat})에서 못 찾음: {r['product'][:30]} (원가 0으로 계산)")
     elif item["cost"] == 0: warn.append(f"원가가 0원: [{plat}] {iname}")
     if item and item.get("_fallback"): warn.append(f"{plat} 시트에 없어 {item.get('platform')} 시트 원가로 계산: {iname} — 원가표 {plat} 시트에 추가 필요")
     q = int(r.get("qty") or 1)
-    sale = cp_price.get(r["key"]) if r["key"].startswith("C") else nv_price.get(r["key"])
-    if sale is None: warn.append(f"결제금액 못 가져옴: {r['product'][:30]}"); sale = 0
-    fee_rate = item.get("fee", FEE) if item else FEE
+    if r["key"].startswith("M"):    # ERP 수동 발주(전화 주문 등): 적어 둔 판매금액, 판매처 수수료 없음
+        sale = MANUAL_PRICE.get(r["key"], 0); fee_rate = 0
+        if not sale: warn.append(f"수동 발주 판매금액 없음: {r['product'][:30]}")
+    else:
+        sale = cp_price.get(r["key"]) if r["key"].startswith("C") else nv_price.get(r["key"])
+        if sale is None: warn.append(f"결제금액 못 가져옴: {r['product'][:30]}"); sale = 0
+        fee_rate = item.get("fee", FEE) if item else FEE
     lines.append({**r, "platform": plat, "item": iname or "", "q": q, "sale": sale, "fee_rate": fee_rate, "fee": round(sale * fee_rate),
                   "cost_unit": item["cost"] if item else 0, "ship_unit": item["ship"] if item else 0, "box_unit": item["box"] if item else 0})
 

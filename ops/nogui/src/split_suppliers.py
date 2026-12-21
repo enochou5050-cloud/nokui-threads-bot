@@ -26,6 +26,12 @@ def classify(product, platform):
         if any(k in name for k in kws): return s
     return "미분류"
 
+MANUAL_SUP = {}   # ERP 수동 발주: 주문키 → 거래처
+if os.path.exists(D + "/manual_orders.jsonl"):
+    for _l in open(D + "/manual_orders.jsonl", encoding="utf-8"):
+        try: _o = json.loads(_l); MANUAL_SUP[_o["key"]] = _o["sup"]
+        except Exception: pass
+
 def digits(s): return re.sub(r"\D", "", str(s or ""))
 def nm(s): return re.sub(r"\s", "", str(s or ""))
 
@@ -67,7 +73,8 @@ out = {}
 for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True)):
     k, a = (ids[n].split("\t") + [""])[:2] if n < len(ids) else ("", "")
     plat = r[7] if len(r) > 7 else ""
-    out.setdefault(classify(r[0], plat), []).append((r, (k, a)))
+    sup = MANUAL_SUP.get(k) if k.startswith("M") else None
+    out.setdefault(sup or classify(r[0], plat), []).append((r, (k, a)))
 print("분류 기준:", cfg["source"] if cfg else "기본 분류표")
 for s, rs in out.items():
     boxes = merge(rs)

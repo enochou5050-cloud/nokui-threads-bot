@@ -1,21 +1,19 @@
-# 60회차 대표 지시: 지금 미출고로 잡힌 주문 전부 미출고 목록에서 제외 (2026-12-20 22:20)
+# 61회차 ERP 수동 발주(전화 주문 등) → 새벽 발주에 같이 보내기 (2026-12-21 20:15)
 set -e
 cd /opt/nogui-order
+R="https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src"
+for f in split_suppliers.py tracking.py settle.py; do cp $f backup_20261212/$f.61; done
+cp run_orders.sh backup_20261212/run_orders.sh.61
+for f in manual_orders.py split_suppliers.py tracking.py settle.py; do
+  curl -fsSL "$R/$f?t=$(date +%s)" -o $f.new
+  ./venv/bin/python -c "import ast,sys;ast.parse(open(sys.argv[1]).read())" $f.new; mv $f.new $f
+done
+grep -q manual_orders.py run_orders.sh || sed -i 's#./venv/bin/python collect_orders.py \&\& ./venv/bin/python add_resend.py#./venv/bin/python collect_orders.py \&\& ./venv/bin/python manual_orders.py \&\& ./venv/bin/python add_resend.py#' run_orders.sh
+grep -n "collect_orders" run_orders.sh
+echo "== 수동 발주 메일 확인(붙이지 않고 읽기만)"
 ./venv/bin/python - <<'PY'
-import json, glob, re, os
-D="/opt/nogui-order"
-shipped={json.loads(l)["key"] for l in open(D+"/shipped.jsonl",encoding="utf-8")}
-canc=set(open(D+"/cancelled.txt").read().split()) if os.path.exists(D+"/cancelled.txt") else set()
-add=[]
-for f in sorted(glob.glob(D+"/발주서_테스트_*_*_*.ids")):
-    m=re.search(r"_(\d{8})_\d{4}_(.+)\.ids$",f)
-    if not m or m.group(2) in ("미분류","품절확인"): continue
-    rj=f[:-4]+".rows.json"
-    pairs=[(o["key"],o["product"]) for row in json.load(open(rj)) for o in row] if os.path.exists(rj) else [(l.split("\t")[0],"") for l in open(f).read().splitlines()]
-    for k,p in pairs:
-        if k and k not in shipped and k not in canc and k not in [a[0] for a in add]:
-            add.append((k,p,m.group(1),m.group(2)))
-with open(D+"/cancelled.txt","a") as fo:
-    for k,p,d,s in add: fo.write(k+"\n"); print("제외:",d,s,p[:30])
-print("미출고에서 제외:",len(add),"건")
+import re
+s=open('/opt/nogui-order/manual_orders.py',encoding='utf-8').read()
+s=s[:s.index('new = []')]+'print("읽은 수동 발주:", len(orders), "건 / 이미 처리:", len(done))'
+exec(compile(s,'m','exec'))
 PY

@@ -284,6 +284,8 @@ if APPLY and plan:
                 ok = dt["shipmentBoxId"] in okb
                 results.append(("쿠팡", dt["invoiceNumber"], ok))
             print("쿠팡 송장:", r.status_code, "성공", len(okb), "/", len(dtos[i:i+50]), "" if okb else r.text[:200])
+    for p in plan:
+        if p["key"].startswith("M"): results.append(("수동", p["track"], True))   # 수동 발주: 판매처 입력 없음, 출고 기록만
     nv = [p for p in plan if p["key"].startswith("N")]
     if nv:
         ts = str(int((time.time() - 3) * 1000)); cid = env["NAVER_COMMERCE_CLIENT_ID"]
