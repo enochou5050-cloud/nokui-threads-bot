@@ -74,16 +74,22 @@ if nv_ids:
     except Exception as e:
         sale_note.append(f"네이버 금액 조회 실패: {type(e).__name__}")
 
-MANUAL_PRICE = {}
+MANUAL_PRICE, MANUAL_SUP_S = {}, {}
 if os.path.exists(D + "/manual_orders.jsonl"):
     for _l in open(D + "/manual_orders.jsonl", encoding="utf-8"):
-        try: _o = json.loads(_l); MANUAL_PRICE[_o["key"]] = float(_o.get("price") or 0)
+        try: _o = json.loads(_l); MANUAL_PRICE[_o["key"]] = float(_o.get("price") or 0); MANUAL_SUP_S[_o["key"]] = _o.get("sup")
         except Exception: pass
 # --- 줄별 계산 ---
 lines, warn = [], []
 for r in rows:
     plat = r.get("platform") or ("쿠팡" if r["key"].startswith("C") else "수동" if r["key"].startswith("M") else "네이버")
-    item = P.find(cfg, r["product"], plat); iname = item["name"] if item else None
+    item = None
+    if r["key"].startswith("M"):   # 수동 발주는 ERP에서 원가표 품명을 그대로 골라 넣음 → 이름이 똑같은 품목 우선(네이버·쿠팡 시트 중 거래처가 같은 것)
+        msup = MANUAL_SUP_S.get(r["key"])
+        same = [i for i in cfg["items"] if i["name"].strip() == str(r["product"]).strip()]
+        item = next((i for i in same if not msup or i["supplier"] == msup), same[0] if same else None)
+    if item is None: item = P.find(cfg, r["product"], plat)
+    iname = item["name"] if item else None
     if not item: warn.append(f"원가표({plat})에서 못 찾음: {r['product'][:30]} (원가 0으로 계산)")
     elif item["cost"] == 0: warn.append(f"원가가 0원: [{plat}] {iname}")
     if item and item.get("_fallback"): warn.append(f"{plat} 시트에 없어 {item.get('platform')} 시트 원가로 계산: {iname} — 원가표 {plat} 시트에 추가 필요")
