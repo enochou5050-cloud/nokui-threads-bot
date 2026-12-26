@@ -1,19 +1,15 @@
-# 66회차 봄담은꽃 12/24분 9건 12/28 새벽 발주에 다시 붙이기 예약 (2026-12-26 01:30)
-set -e
-cd /opt/nogui-order
-B=$(ls 발주서_테스트_20261224_*_봄담은꽃.xlsx | head -1 | sed 's/_봄담은꽃\.xlsx$//')
-echo "원래 발주서: $B"
-[ -f resend.txt ] && { echo "기존 resend.txt 있음:"; cat resend.txt; }
-printf "%s\t봄담은꽃\t천냥금\n%s\t봄담은꽃\t하트호야\n%s\t봄담은꽃\t사막의장미\n" "$B" "$B" "$B" > resend.txt
-cat resend.txt
-echo "===== 원래 줄 확인"
-./venv/bin/python - <<PY
-import json
-o=json.load(open("$B"+"_봄담은꽃.rows.json",encoding="utf-8"))
-n=0
-for g in o:
-  for x in g:
-    n+=1; print("-", x.get("platform"), str(x.get("product"))[:28], x.get("qty"))
-print("합계", n, "건")
+# 67회차 쓰레드 비로그인 접속 가능 여부 확인 (읽기만) (2026-12-26 19:42)
+cd /tmp
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+echo "===== robots.txt"; curl -s -A "$UA" https://www.threads.com/robots.txt | head -40
+for u in "https://www.threads.com/@masigguma__" "https://www.threads.com/search?q=%EC%8C%88%EC%B1%84%EC%86%8C&serp_type=default"; do
+  echo "===== $u"
+  curl -s -L -A "$UA" -o p.html -w "HTTP %{http_code} / %{size_download} bytes / 최종 %{url_effective}\n" "$u"
+  python3 - <<'PY'
+import re
+s=open("p.html",encoding="utf-8",errors="ignore").read()
+print("로그인 문구:", len(re.findall(r"Log in|로그인", s)))
+print("like_count 수:", len(re.findall(r'"like_count":\d+', s)), "/ text 필드 수:", len(re.findall(r'"text":"', s)))
+print("샘플 like:", re.findall(r'"like_count":\d+', s)[:5])
 PY
-ls skip_* holidays.txt 2>/dev/null; grep -c 20261228 holidays.txt || echo "12/28 휴일 아님"
+done
