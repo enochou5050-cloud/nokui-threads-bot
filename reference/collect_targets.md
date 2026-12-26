@@ -13,9 +13,12 @@
 - 농부 직거래
 - 텃밭
 - 농산물
+- 상추값
 
 ## 참고 계정 (최근 글)
 - masigguma__
 - upper_son
-- dadas.market
 - jakmok.tv
+- woovely08
+- gyulabang
+- solgik
