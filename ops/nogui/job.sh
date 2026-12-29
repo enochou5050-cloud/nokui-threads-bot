@@ -1,10 +1,22 @@
-# 73회차 원가표 갱신 + 대표 직접 주문(와사비나 4kg) 출고·정산 기록 (2026-12-29 16:28)
+# 74회차 수국 임** 취소건 출고기록 삭제 (2026-12-29 16:36)
 set -e
 cd /opt/nogui-order
-./venv/bin/python fetch_pricelist.py | tail -8
-K=M1798529000000
-grep -q "\"$K\"" manual_orders.jsonl || echo "{\"key\": \"$K\", \"sup\": \"한웅큼\", \"product\": \"와사비나 4kg\", \"qty\": 1, \"price\": 27720.0, \"date\": \"20261228\", \"memo\": \"대표 직접 발주(카톡), 직접생산\"}" >> manual_orders.jsonl
-grep -q "\"$K\"" shipped.jsonl || echo "{\"date\": \"20261229\", \"sup\": \"한웅큼\", \"product\": \"와사비나 4kg\", \"qty\": 1, \"platform\": \"수동\", \"key\": \"$K\", \"ack\": \"\", \"track\": \"464111241031\", \"carrier\": \"HANJIN\", \"sup_amount_track\": null}" >> shipped.jsonl
-grep -q "^464111241031$" tracking_done.txt || echo 464111241031 >> tracking_done.txt
+cp shipped.jsonl backup_20261212/shipped.jsonl.$(date +%s)
+./venv/bin/python - <<'PY'
+import json
+L=open("shipped.jsonl",encoding="utf-8").read().splitlines()
+keep,gone=[],[]
+for l in L:
+    try: d=json.loads(l)
+    except Exception: keep.append(l); continue
+    (gone if d.get("track")=="464111241005" else keep).append(l if d.get("track")!="464111241005" else d)
+open("shipped.jsonl","w",encoding="utf-8").write("\n".join(keep)+"\n")
+c=open("cancelled.txt",encoding="utf-8").read().split()
+with open("cancelled.txt","a",encoding="utf-8") as f:
+    for d in gone:
+        print("삭제:", d["product"][:25], d["key"], d["track"])
+        if d["key"] not in c: f.write(d["key"]+"\n")
+print("삭제 건수", len(gone))
+PY
 echo "===== 12/29 기록분 손익"
 ./venv/bin/python settle.py --date 20261229
