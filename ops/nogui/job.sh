@@ -1,9 +1,10 @@
-# 72회차 개인거래 시트 지원 배포 + 출고기록 형식 확인 (2026-12-29 16:22)
+# 73회차 원가표 갱신 + 대표 직접 주문(와사비나 4kg) 출고·정산 기록 (2026-12-29 16:28)
 set -e
 cd /opt/nogui-order
-cp pricelist.py backup_20261212/pricelist.py.$(date +%s)
-curl -fsSL "https://raw.githubusercontent.com/enochou5050-cloud/nokui-threads-bot/main/ops/nogui/src/pricelist.py?t=$(date +%s)" -o pricelist.py
-./venv/bin/python -m py_compile pricelist.py && echo "pricelist 배포 OK"
-echo "== shipped.jsonl 마지막 줄 키"; tail -1 shipped.jsonl | python3 -c "import json,sys; d=json.loads(sys.stdin.read()); print({k:(v if k not in ('name','phone','addr') else '...') for k,v in d.items()})"
-echo "== manual_orders.jsonl 마지막 줄 키"; tail -1 manual_orders.jsonl | python3 -c "import json,sys; d=json.loads(sys.stdin.read()); print({k:(v if k not in ('name','phone','addr','zip') else '...') for k,v in d.items()})"
-grep -n "shipped" settle.py | head -8
+./venv/bin/python fetch_pricelist.py | tail -8
+K=M1798529000000
+grep -q "\"$K\"" manual_orders.jsonl || echo "{\"key\": \"$K\", \"sup\": \"한웅큼\", \"product\": \"와사비나 4kg\", \"qty\": 1, \"price\": 27720.0, \"date\": \"20261228\", \"memo\": \"대표 직접 발주(카톡), 직접생산\"}" >> manual_orders.jsonl
+grep -q "\"$K\"" shipped.jsonl || echo "{\"date\": \"20261229\", \"sup\": \"한웅큼\", \"product\": \"와사비나 4kg\", \"qty\": 1, \"platform\": \"수동\", \"key\": \"$K\", \"ack\": \"\", \"track\": \"464111241031\", \"carrier\": \"HANJIN\", \"sup_amount_track\": null}" >> shipped.jsonl
+grep -q "^464111241031$" tracking_done.txt || echo 464111241031 >> tracking_done.txt
+echo "===== 12/29 기록분 손익"
+./venv/bin/python settle.py --date 20261229
