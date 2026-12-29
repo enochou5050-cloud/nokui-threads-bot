@@ -22,6 +22,7 @@ def num(v):
 
 PLATFORMS = ("쿠팡", "네이버")
 def sheet_platform(title):
+    if "개인" in str(title) or "수동" in str(title): return "수동"   # 개인거래 시트: 대표 직접 주문 전용(쿠팡·네이버 계산에 안 끼어듦)
     return next((p for p in PLATFORMS if p in str(title)), "공통")
 def sheet_fee(rows):
     for r in rows[:5]:
@@ -47,7 +48,7 @@ def parse(path):
                     c2 = [str(c).strip() if c is not None else "" for c in r2]
                     name = c2[ci["품명"]] if ci["품명"] < len(c2) else ""
                     sup = c2[ci["거래처명"]] if ci["거래처명"] < len(c2) else ""
-                    if not name or not sup: continue
+                    if not name or (not sup and plat != "수동"): continue
                     note = c2[ci["비고"]] if "비고" in ci and ci["비고"] < len(c2) else ""
                     kw = c2[ci["검색어"]] if "검색어" in ci and ci["검색어"] < len(c2) else ""
                     alts = [tokens(a) for a in kw.split(",")] if kw else [tokens(name)]
