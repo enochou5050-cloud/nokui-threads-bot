@@ -11,14 +11,17 @@
 - 제철 채소
 - 채소 택배
 - 농부 직거래
-- 텃밭
+- 야채값
 - 농산물
 - 상추값
 
 ## 참고 계정 (최근 글)
 - masigguma__
 - upper_son
-- jakmok.tv
 - woovely08
-- gyulabang
-- solgik
+- andy_yumin
+- paul.cho
+- kkannongbu_story
+- farm_rimi
+
+(12/29 쓰레드 직원 조정: 반응 낮거나 글이 멈춘 solgik·jakmok.tv·gyulabang 빼고 고깃집 사장·농부 직거래 계정 4개 추가, 무관 글이 많던 '텃밭' 대신 '야채값')
