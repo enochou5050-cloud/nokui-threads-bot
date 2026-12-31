@@ -1,13 +1,27 @@
 {
- "at": "2026-12-31 12:39 KST",
+ "at": "2027-01-01 01:18 KST",
  "account": {
-  "views": 3948,
-  "likes": 23,
-  "replies": 12,
+  "views": 2755,
+  "likes": 2,
+  "replies": 0,
   "reposts": 0,
-  "followers_count": 184
+  "followers_count": 183
  },
  "posts": [
+  {
+   "id": "18658705960004605",
+   "at": "2026-12-31T09:02:37+0000",
+   "first_line": "오늘 밤 종 치기 전에",
+   "text": "오늘 밤 종 치기 전에\n치니는 뭐 먹을 거야??\n\n1. 삼겹살 지글지글\n2. 족발·보쌈 시켜 먹기\n3. 떡국 하루 먼저...\n\n번호로 알려줘!! 🎉",
+   "permalink": "https://www.threads.com/@nokui_soup/post/Dhm3BAEFSz4",
+   "media_type": "CAROUSEL_ALBUM",
+   "views": 74,
+   "likes": 1,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0
+  },
   {
    "id": "17885986782547246",
    "at": "2026-12-31T01:02:44+0000",
@@ -15,9 +29,9 @@
    "text": "올해 처음 먹어봤는데...\n이건 완전 내 스타일!! 했던 음식 있어??\n\n치니들 거 하나씩 듣고 싶어 🥹",
    "permalink": "https://www.threads.com/@nokui_soup/post/DhmAGC0DZxo",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 403,
-   "likes": 5,
-   "replies": 4,
+   "views": 515,
+   "likes": 6,
+   "replies": 6,
    "reposts": 0,
    "quotes": 0,
    "shares": 0
@@ -29,7 +43,7 @@
    "text": "2026년...\n이제 진짜 며칠 안 남았어 🥲\n\n올해 마지막 집밥 상에\n딱 하나 꼭 올리고 싶은 거 있어??\n\n치니 밥상 메뉴 알려줘!!",
    "permalink": "https://www.threads.com/@nokui_soup/post/DhkSQzdmZgM",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 195,
+   "views": 198,
    "likes": 4,
    "replies": 1,
    "reposts": 0,
@@ -43,7 +57,7 @@
    "text": "이거 나만 알기 아까운데...\n\n상추처럼 생겼는데\n씹으면 코끝이 찡해져 🫢\n\n주변엔 아는 사람이 거의 없어서\n치니들한테 먼저 보여주는 거야\n\n코끝 찡한 쌈채소, 먹어본 적 있어??",
    "permalink": "https://www.threads.com/@nokui_soup/post/DhjbXgtFPoV",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 1618,
+   "views": 1627,
    "likes": 18,
    "replies": 17,
    "reposts": 0,
@@ -71,7 +85,7 @@
    "text": "와사비나...\n이름만 듣고\n뭐가 떠올라??\n\n와사비? 나물?\n아니면 어디 섬 이름? 🤔\n\n치니 첫인상은 뭐였어??",
    "permalink": "https://www.threads.com/@nokui_soup/post/Dhhm-SvnNc-",
    "media_type": "CAROUSEL_ALBUM",
-   "views": 461,
+   "views": 462,
    "likes": 8,
    "replies": 6,
    "reposts": 0,
@@ -407,30 +421,16 @@
    "reposts": 7,
    "quotes": 0,
    "shares": 1
-  },
-  {
-   "id": "17967702381215971",
-   "at": "2026-12-01T22:24:46+0000",
-   "first_line": "혹시....",
-   "text": "혹시....\n상추 말고 다른 쌈채소\n먹어볼 생각 있어???",
-   "permalink": "https://www.threads.com/@nokui_soup/post/DgbC9u7GZmj",
-   "media_type": "CAROUSEL_ALBUM",
-   "views": 989,
-   "likes": 14,
-   "replies": 5,
-   "reposts": 1,
-   "quotes": 0,
-   "shares": 0
   }
  ],
  "search": {},
  "errors": [
-  "검색 '쌈채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AGAGyxM8-1k8DG7CHNJELTM\"}}",
-  "검색 '삼겹살 쌈': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"Axso80QwndsXTQhRM_DJlbT\"}}",
-  "검색 '와사비나': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AzHdc0IFHMxhEMy61ZZN_Ze\"}}",
-  "검색 '고추냉이상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ASvjBq3TGki-2IvR4q7loXe\"}}",
-  "검색 '상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AXzeHTo6X4kQE15s8TLe04B\"}}",
-  "검색 '농부 직거래': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"A66WDo-HLFqnxwHAC_WwqrE\"}}",
-  "검색 '제철 채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"Am3sp9ZnmKANVEYDh4-7KX0\"}}"
+  "검색 '쌈채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AQ3QjkGH4_FItrrN5CeO3EI\"}}",
+  "검색 '삼겹살 쌈': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"A4VnzZUmnAL_aE30dhwbhmQ\"}}",
+  "검색 '와사비나': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"A95Qo-uBj10S0YHfnAKqwTr\"}}",
+  "검색 '고추냉이상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AXvFNGR9vEjMLO-oXQKkYRK\"}}",
+  "검색 '상추': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"ANPFH5cKn6mN3M19SJRc_Ay\"}}",
+  "검색 '농부 직거래': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AUwjZ-QrdFMY4oyLFn7b-IJ\"}}",
+  "검색 '제철 채소': 403 {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AEYjw7-W4zsQVgxiRmJ29Nt\"}}"
  ]
 }
